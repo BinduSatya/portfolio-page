@@ -1,23 +1,64 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { GithubIcon } from './BrandIcons';
 import { Code, Flame, Calendar, Award, Briefcase } from 'lucide-react';
 import SectionTitle from './SectionTitle';
 
+// Custom CountUp Component with native IntersectionObserver for smooth entry animation
+const CountUp = ({ to, duration = 1500, suffix = "" }) => {
+  const [count, setCount] = useState(0);
+  const elementRef = useRef(null);
+
+  useEffect(() => {
+    let started = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        if (entry.isIntersecting && !started) {
+          started = true;
+          let startTimestamp = null;
+          const targetValue = parseInt(to.toString().replace(/[^\d]/g, ''), 10);
+          
+          const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            setCount(Math.floor(progress * targetValue));
+            if (progress < 1) {
+              window.requestAnimationFrame(step);
+            } else {
+              setCount(targetValue);
+            }
+          };
+          window.requestAnimationFrame(step);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (elementRef.current) {
+      observer.observe(elementRef.current);
+    }
+
+    return () => {
+      if (elementRef.current) {
+        observer.unobserve(elementRef.current);
+      }
+    };
+  }, [to, duration]);
+
+  return <span ref={elementRef}>{count.toLocaleString()}{suffix}</span>;
+};
+
 const Stats = () => {
   // Generate a mock contributions array representing 53 weeks (7 rows each)
-  // We will seed the values to look like a realistic Git history:
-  // Weekends have fewer commits, weekdays have more active commit blocks.
   const rows = 7;
-  const cols = 45; // Fit cleanly on desktop layouts
+  const cols = 45;
   const totalCells = rows * cols;
   
-  // Seed random-like but structured contributions
   const generateContributions = () => {
     const cells = [];
     for (let c = 0; c < cols; c++) {
       for (let r = 0; r < rows; r++) {
-        // structural pattern: less active on weekends (r = 0 or r = 6)
         const isWeekend = r === 0 || r === 6;
         const seed = Math.random();
         
@@ -39,52 +80,51 @@ const Stats = () => {
 
   const contributions = generateContributions();
 
-  // Get tailwind/CSS color class for contribution levels
   const getCellColor = (level) => {
     switch (level) {
-      case 1: return 'bg-[#0e4429] border-[#0e4429]/20'; // Low
-      case 2: return 'bg-[#006d32] border-[#006d32]/20'; // Med-Low
-      case 3: return 'bg-[#26a641] border-[#26a641]/20'; // Med-High
-      case 4: return 'bg-[var(--color-primary)] border-[var(--color-primary)]/20'; // High/Primary
-      default: return 'bg-[rgba(255,255,255,0.03)] border-[rgba(255,255,255,0.02)]'; // None
+      case 1: return 'bg-[#0e4429] border-[#0e4429]/20';
+      case 2: return 'bg-[#006d32] border-[#006d32]/20';
+      case 3: return 'bg-[#26a641] border-[#26a641]/20';
+      case 4: return 'bg-[var(--color-primary)] border-[var(--color-primary)]/20';
+      default: return 'bg-[rgba(255,255,255,0.03)] border-[rgba(255,255,255,0.02)]';
     }
   };
 
   const metrics = [
     {
       label: "GitHub Contributions",
-      value: "1,200+",
+      value: "1200",
+      suffix: "+",
       sub: "Commits & PRs this year",
-      icon: <GithubIcon size={20} className="text-[var(--color-primary)]" />,
-      color: "var(--color-primary)"
+      icon: <GithubIcon size={20} className="text-[var(--color-primary)]" />
     },
     {
       label: "LeetCode Solved",
-      value: "700+",
+      value: "700",
+      suffix: "+",
       sub: "Data Structures & Algorithms",
-      icon: <Code size={20} className="text-[var(--color-secondary)]" />,
-      color: "var(--color-secondary)"
+      icon: <Code size={20} className="text-[var(--color-secondary)]" />
     },
     {
       label: "Peak Rating",
-      value: "1,658",
-      sub: "Top 17% overall ranking",
-      icon: <Flame size={20} className="text-[var(--color-accent)]" />,
-      color: "var(--color-accent)"
+      value: "1658",
+      suffix: "",
+      sub: "Competitive rating (Top 17%)",
+      icon: <Flame size={20} className="text-[var(--color-accent)]" />
     },
     {
       label: "Projects Completed",
-      value: "15+",
+      value: "15",
+      suffix: "+",
       sub: "WebApps & System builds",
-      icon: <Award size={20} className="text-[var(--color-success)]" />,
-      color: "var(--color-success)"
+      icon: <Award size={20} className="text-[var(--color-success)]" />
     },
     {
       label: "Industry Experience",
-      value: "1+ Years",
+      value: "1",
+      suffix: "+ Years",
       sub: "SaaS & AI Backend builds",
-      icon: <Briefcase size={20} className="text-[var(--color-secondary)]" />,
-      color: "var(--color-secondary)"
+      icon: <Briefcase size={20} className="text-[var(--color-secondary)]" />
     }
   ];
 
@@ -114,7 +154,7 @@ const Stats = () => {
               </span>
             </div>
             
-            {/* Calendar grid container (scrollable on tiny screens) */}
+            {/* Calendar grid container */}
             <div className="overflow-x-auto pb-4 pt-2 scrollbar-none">
               <div className="grid grid-flow-col gap-[3px] w-max mx-auto">
                 {Array.from({ length: cols }).map((_, colIdx) => (
@@ -148,7 +188,7 @@ const Stats = () => {
           </div>
         </motion.div>
 
-        {/* Right Side: Key Numerical Metric Columns */}
+        {/* Right Side: Key Numerical Metric Columns with animated counters */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -176,14 +216,43 @@ const Stats = () => {
               </div>
               <div className="text-right">
                 <span className="text-2xl font-heading font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-primary)] transition-colors">
-                  {metric.value}
+                  <CountUp to={metric.value} suffix={metric.suffix} />
                 </span>
               </div>
             </div>
           ))}
         </motion.div>
-        
       </div>
+
+      {/* Currently Building Row */}
+      <motion.div
+        initial={{ opacity: 0, y: 15 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.5 }}
+        className="mt-8 bg-[var(--color-bg-card)]/40 border border-[rgba(255,255,255,0.05)] rounded-2xl p-6"
+      >
+        <h3 className="text-sm font-heading font-bold text-[var(--color-secondary)] uppercase tracking-wider mb-4 flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-secondary)] animate-ping" />
+          Currently Building
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            "Multi-Tenant AI SaaS Platform",
+            "Amazon Bedrock Knowledge Base Integration",
+            "Distributed Document Ingestion Pipeline",
+            "AI-103 Certification Preparation"
+          ].map((item, idx) => (
+            <div 
+              key={idx} 
+              className="bg-[rgba(255,255,255,0.01)] border border-[rgba(255,255,255,0.03)] rounded-xl p-4 flex items-start gap-3 hover:border-[var(--color-secondary)]/20 transition-all group"
+            >
+              <span className="text-[var(--color-secondary)] font-bold group-hover:translate-x-1 transition-transform">→</span>
+              <span className="text-xs font-mono text-[var(--color-text-secondary)] leading-relaxed">{item}</span>
+            </div>
+          ))}
+        </div>
+      </motion.div>
     </section>
   );
 };

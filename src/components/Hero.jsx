@@ -54,18 +54,16 @@ const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-2xl md:text-3xl font-heading text-[var(--color-text-primary)] mb-6 h-12"
+          className="text-xl md:text-2xl font-heading text-[var(--color-text-primary)] mb-6 h-12"
         >
           <TypeAnimation
             sequence={[
-              personalInfo.roles[0],
-              2000,
-              personalInfo.roles[1],
-              2000,
-              personalInfo.roles[2],
-              2000,
-              personalInfo.roles[3],
-              2000
+              "Designing Multi-Tenant SaaS Platforms & AI Infrastructure",
+              2500,
+              "Backend Engineer • AI Systems • Cloud Architecture",
+              2500,
+              "Building Scalable Backend & AI Systems",
+              2500
             ]}
             wrapper="span"
             speed={80}
@@ -79,36 +77,74 @@ const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="body-text max-w-2xl mx-auto mb-10"
+          className="body-text max-w-2xl mx-auto mb-8"
         >
           {personalInfo.subtitle}
         </motion.p>
 
-        {/* Recruiter Quick Info Cards */}
+        {/* Why Hire Me / Production Impact section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.45 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-3xl mb-10 mt-2"
+          className="w-full max-w-3xl mb-8 bg-[var(--color-bg-card)]/50 border border-[rgba(255,255,255,0.05)] rounded-2xl p-6 md:p-8 text-left hover:border-[rgba(255,255,255,0.1)] hover:bg-[var(--color-bg-card)] transition-all group"
         >
-          {[
-            { label: "Role", value: "Backend Engineer", color: "var(--color-primary)" },
-            { label: "Experience", value: "1+ Year", color: "var(--color-secondary)" },
-            { label: "Domain", value: "SaaS + AI + Cloud", color: "var(--color-accent)" },
-            { label: "Stack", value: "Python / FastAPI / PostgreSQL / AWS", color: "var(--color-primary)" }
-          ].map((item, idx) => (
-            <div 
-              key={idx} 
-              className="bg-[var(--color-bg-card)]/50 border border-[rgba(255,255,255,0.05)] rounded-xl p-4 text-center hover:border-[rgba(255,255,255,0.1)] hover:bg-[var(--color-bg-card)] transition-all group"
-            >
-              <span className="block text-xs code-text text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
-                {item.label}
-              </span>
-              <span className="font-heading font-semibold text-sm md:text-base text-[var(--color-text-primary)] group-hover:text-[var(--color-primary)] transition-colors">
-                {item.value}
-              </span>
-            </div>
-          ))}
+          <h3 className="text-lg font-heading font-bold text-[var(--color-primary)] mb-4 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[var(--color-primary)] animate-pulse"></span>
+            Production Impact ("Why Hire Me?")
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[
+              "Reduced customer onboarding effort by 60%",
+              "Reduced document retrieval latency by 70%",
+              "Built enterprise multi-tenant SaaS platforms on AWS",
+              "700+ LeetCode problems solved (Peak Rating: 1658)",
+              "NIT Warangal Graduate"
+            ].map((impact, idx) => (
+              <div key={idx} className="flex items-start gap-3">
+                <span className="text-[var(--color-primary)] font-bold text-lg leading-none">✓</span>
+                <span className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{impact}</span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Production Systems Table */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.48 }}
+          className="w-full max-w-3xl mb-10 overflow-hidden border border-[rgba(255,255,255,0.05)] rounded-xl bg-[var(--color-bg-card)]/20"
+        >
+          <div className="bg-[rgba(255,255,255,0.02)] px-4 py-2 border-b border-[rgba(255,255,255,0.05)] flex items-center gap-2 text-[10px] code-text text-[var(--color-text-muted)] uppercase tracking-wider font-bold">
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-secondary)]/30"></span>
+            <span>Production Systems Registry</span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse code-text text-xs md:text-sm select-text">
+              <thead>
+                <tr className="border-b border-[rgba(255,255,255,0.05)] bg-[rgba(255,255,255,0.01)] text-[var(--color-text-muted)]">
+                  <th className="p-3 pl-4 font-semibold uppercase tracking-wider text-[10px]">System</th>
+                  <th className="p-3 font-semibold uppercase tracking-wider text-[10px]">Scale</th>
+                  <th className="p-3 pr-4 font-semibold uppercase tracking-wider text-[10px]">Tech Stack</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[rgba(255,255,255,0.03)] text-[var(--color-text-secondary)]">
+                {[
+                  { name: "Multi-Tenant SaaS", scale: "Enterprise Grade", tech: "FastAPI + PostgreSQL" },
+                  { name: "RAG Platform", scale: "Production", tech: "Bedrock + AWS" },
+                  { name: "ETL Pipeline", scale: "Enterprise Data", tech: "SQL + Python" },
+                  { name: "AI Video Pipeline", scale: "100% Automated", tech: "Gemini + Groq + Actions" }
+                ].map((row, idx) => (
+                  <tr key={idx} className="hover:bg-[rgba(255,255,255,0.02)] transition-colors">
+                    <td className="p-3 pl-4 font-bold text-[var(--color-text-primary)]">{row.name}</td>
+                    <td className="p-3 text-[var(--color-secondary)]">{row.scale}</td>
+                    <td className="p-3 pr-4 text-[var(--color-primary)]">{row.tech}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </motion.div>
 
         <motion.div

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import Cursor from './components/Cursor';
 import Navbar from './components/Navbar';
@@ -12,8 +12,10 @@ import Resume from './components/Resume';
 import Certifications from './components/Certifications';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import RecruiterShortcut from './components/RecruiterShortcut';
 
 function App() {
+  const [isRecruiterOpen, setIsRecruiterOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -32,7 +34,7 @@ function App() {
       <div className="bg-grid"></div>
       
       <div className="relative w-full overflow-hidden selection:bg-[var(--color-primary)] selection:text-[var(--color-bg-primary)]">
-        <Navbar />
+        <Navbar onRecruiterClick={() => setIsRecruiterOpen(true)} />
         
         <main className="max-w-5xl mx-auto px-6 md:px-12 w-full">
           <Hero />
@@ -51,6 +53,8 @@ function App() {
         
         <Footer />
       </div>
+
+      <RecruiterShortcut isOpen={isRecruiterOpen} onClose={() => setIsRecruiterOpen(false)} />
     </>
   );
 }

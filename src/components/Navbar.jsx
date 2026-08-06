@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { personalInfo } from '../data/portfolio';
 
-const Navbar = () => {
+const Navbar = ({ onRecruiterClick }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isAtBottom, setIsAtBottom] = useState(false);
   const [activeSection, setActiveSection] = useState('');
@@ -61,6 +61,19 @@ const Navbar = () => {
 
   return (
     <>
+      {/* Top-Right Recruiter Shortcut Button */}
+      <div className="fixed top-6 right-6 z-50">
+        <motion.button
+          onClick={onRecruiterClick}
+          whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(0, 255, 156, 0.4)" }}
+          whileTap={{ scale: 0.95 }}
+          className="flex items-center gap-2 bg-[var(--color-bg-card)]/90 backdrop-blur-md border border-[var(--color-primary)]/40 hover:border-[var(--color-primary)] px-4 py-2.5 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.5)] cursor-none text-xs font-heading font-bold text-[var(--color-primary)] code-text uppercase tracking-wider transition-all"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] animate-pulse shadow-[0_0_8px_rgba(0,255,156,0.8)]" />
+          <span>For Recruiters ⚡</span>
+        </motion.button>
+      </div>
+
       {/* Top-Left Floating Profile Pill (appears on scroll) */}
       <AnimatePresence>
         {isScrolled && (
