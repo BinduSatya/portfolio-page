@@ -1,9 +1,4 @@
 import React from 'react';
-import { 
-  Terminal, FileCode, Database, Server, 
-  Cloud, Cpu, GitBranch, Code, Shield, Key
-} from 'lucide-react';
-import { GithubIcon } from '../components/BrandIcons';
 
 export const personalInfo = {
   name: "Bindu Satya Amarnadh Bellamkonda",
@@ -30,83 +25,169 @@ export const about = {
   technologiesUsed: "25+"
 };
 
-export const skills = [
+export const whyHireMe = [
+  "Reduced customer onboarding effort by 60%",
+  "Reduced document retrieval latency by 70%",
+  "Built enterprise multi-tenant SaaS platforms on AWS",
+  "700+ LeetCode problems solved (Peak Rating: 1658)",
+  "NIT Warangal Graduate"
+];
+
+export const productionSystems = [
+  { name: "Multi-Tenant SaaS", scale: "Enterprise Grade", tech: "FastAPI + PostgreSQL" },
+  { name: "RAG Platform", scale: "Production", tech: "Bedrock + AWS" },
+  { name: "ETL Pipeline", scale: "Enterprise Data", tech: "SQL + Python" },
+  { name: "AI Video Pipeline", scale: "100% Automated", tech: "Gemini + Groq + Actions" }
+];
+
+export const statsMetrics = [
   {
-    category: "Languages & Frameworks",
-    items: [
-      { name: "Python", icon: <Terminal size={20} /> },
-      { name: "FastAPI", icon: <Server size={20} /> },
-      { name: "SQL", icon: <Database size={20} /> },
-      { name: "C++", icon: <Code size={20} /> },
-      { name: "JavaScript", icon: <FileCode size={20} /> }
-    ]
+    label: "GitHub Contributions",
+    value: "1200",
+    suffix: "+",
+    sub: "Commits & PRs this year",
+    iconKey: "github"
   },
   {
-    category: "Backend & Systems",
-    items: [
-      { name: "REST APIs", icon: <Server size={20} /> },
-      { name: "JWT Authentication", icon: <Key size={20} /> },
-      { name: "RBAC", icon: <Shield size={20} /> },
-      { name: "Microservices", icon: <Cpu size={20} /> },
-      { name: "Distributed Systems", icon: <GitBranch size={20} /> }
-    ]
+    label: "LeetCode Solved",
+    value: "700",
+    suffix: "+",
+    sub: "Data Structures & Algorithms",
+    iconKey: "code"
   },
   {
-    category: "Databases & AI",
-    items: [
-      { name: "PostgreSQL", icon: <Database size={20} /> },
-      { name: "SQLAlchemy", icon: <Database size={20} /> },
-      { name: "Redis", icon: <Database size={20} /> },
-      { name: "Vector Databases", icon: <Database size={20} /> },
-      { name: "RAG", icon: <Cpu size={20} /> },
-      { name: "LLMs", icon: <Cpu size={20} /> }
-    ]
+    label: "Peak Rating",
+    value: "1658",
+    suffix: "",
+    sub: "Competitive rating (Top 17%)",
+    iconKey: "flame"
   },
   {
-    category: "Cloud & DevOps",
-    items: [
-      { name: "AWS", icon: <Cloud size={20} /> },
-      { name: "Azure", icon: <Cloud size={20} /> },
-      { name: "Docker", icon: <Cloud size={20} /> },
-      { name: "Kubernetes", icon: <Cloud size={20} /> },
-      { name: "Terraform", icon: <GitBranch size={20} /> },
-      { name: "GitHub Actions", icon: <GitBranch size={20} /> }
-    ]
+    label: "Projects Completed",
+    value: "15",
+    suffix: "+",
+    sub: "WebApps & System builds",
+    iconKey: "award"
   },
   {
-    category: "Data Engineering & ETL",
-    items: [
-      { name: "ETL", icon: <Server size={20} /> },
-      { name: "Data Engineering", icon: <Database size={20} /> }
-    ]
+    label: "Industry Experience",
+    value: "1",
+    suffix: "+ Years",
+    sub: "SaaS & AI Backend builds",
+    iconKey: "briefcase"
   }
 ];
 
-export const experience = [
+export const currentlyBuilding = [
+  "Multi-Tenant AI SaaS Platform",
+  "Amazon Bedrock Knowledge Base Integration",
+  "Distributed Document Ingestion Pipeline",
+  "AI-103 Certification Preparation"
+];
+
+export const technicalDepth = [
+  { title: "Multi-Tenant SaaS Platforms", desc: "Designing isolated client data schemas, tenant authorization policies, and automated client onboarding pipelines." },
+  { title: "Distributed Systems", desc: "Building scalable backend microservices running asynchronous jobs and inter-service coordination." },
+  { title: "ETL Pipelines", desc: "Optimizing relational data pipelines, cleaning logs, and processing structured/unstructured datasets with high reliability." },
+  { title: "AI Agents", desc: "Constructing stateful automation agents executing complex tool calls and reasoning over documents." },
+  { title: "RAG Systems", desc: "Integrating vector search indices with generative LLMs to extract contextual facts from private document vaults." },
+  { title: "Cloud Infrastructure", desc: "Scaling systems on AWS with focus on containerized pods, identity pools, and serverless compute." },
+  { title: "Backend APIs", desc: "Designing performant REST APIs with secure JWT token handshakes and robust role-based routing (RBAC)." }
+];
+
+export const techStack = [
   {
-    role: "Software Engineer",
-    company: "BizAcuity Solutions",
-    location: "Hyderabad, India",
-    duration: "July 2025 - Present",
-    description: "Architecting multi-tenant SaaS products and high-volume pipeline components.",
-    achievements: [
-      "Designed and implemented a multi-tenant SaaS platform supporting RBAC, Cognito authentication, and tenant isolation, reducing customer onboarding effort by 60%.",
-      "Developed asynchronous document ingestion pipelines processing thousands of enterprise documents with real-time status tracking and automated knowledge-base indexing.",
-      "Optimized PostgreSQL schemas and indexing strategies, reducing document retrieval latency by 70%."
-    ]
+    category: "Frontend",
+    techs: ["React", "JavaScript", "HTML5 / CSS3", "TailwindCSS"],
+    iconKey: "globe"
   },
   {
+    category: "Backend",
+    techs: ["FastAPI", "Python", "REST APIs", "JWT Auth / RBAC"],
+    iconKey: "server"
+  },
+  {
+    category: "Database",
+    techs: ["PostgreSQL", "SQLAlchemy", "Redis", "Vector Databases"],
+    iconKey: "database"
+  },
+  {
+    category: "Cloud",
+    techs: ["AWS (S3, RDS, Lambda)", "Azure", "Terraform", "GitHub Actions"],
+    iconKey: "cloud"
+  },
+  {
+    category: "Container",
+    techs: ["Kubernetes", "Docker"],
+    iconKey: "box"
+  },
+  {
+    category: "AI & LLM",
+    techs: ["Amazon Bedrock", "Google Gemini", "OpenAI APIs", "RAG / LLMs"],
+    iconKey: "brain"
+  }
+];
+
+export const experienceTimeline = {
+  '2024': {
     role: "Data Engineer Intern",
     company: "Axis Bank, BIU",
     location: "Mumbai, India",
     duration: "May 2024 - July 2024",
-    description: "Engineered scalable data processing modules and corporate analytics pipelines.",
-    achievements: [
+    tagline: "Engineered scalable data processing modules and corporate analytics pipelines.",
+    highlights: [
       "Developed reusable ETL components for data validation, normalization, and de-duplication, improving reliability and consistency across enterprise data pipelines.",
       "Optimized SQL-driven data processing workflows, reducing execution time by 30% and supporting scalable processing of large business datasets."
-    ]
+    ],
+    tech: ["Python", "SQL", "Informatica", "Data Engineering", "ETL"]
+  },
+  '2025': {
+    role: "Software Engineer",
+    company: "BizAcuity Solutions",
+    location: "Hyderabad, India",
+    duration: "July 2025 - Present",
+    tagline: "Architecting multi-tenant SaaS products and high-volume AI pipeline components.",
+    highlights: [
+      "Designed and implemented a multi-tenant SaaS platform supporting RBAC, Cognito authentication, and tenant isolation, reducing customer onboarding effort by 60%.",
+      "Developed asynchronous document ingestion pipelines processing thousands of enterprise documents with real-time status tracking and automated knowledge-base indexing.",
+      "Optimized PostgreSQL schemas and indexing strategies, reducing document retrieval latency by 70%."
+    ],
+    tech: ["FastAPI", "PostgreSQL", "AWS Cognito", "Amazon Bedrock", "Kubernetes", "Redis", "JWT/RBAC"]
+  },
+  '2026': {
+    role: "AI & SaaS Systems Engineer",
+    company: "BizAcuity / Active Builds",
+    location: "Remote / Hybrid",
+    duration: "Current Focus",
+    tagline: "Designing next-gen automated intelligence document parsers and scaling cloud resources.",
+    highlights: [
+      "Integrating advanced agentic workflows using Amazon Bedrock Knowledge Bases and RAG pipelines.",
+      "Building distributed queue managers processing large enterprise PDF/Doc sets with zero queue bottlenecks.",
+      "Preparing cloud certification credentials (AI-103 / AWS Specialty) to validate technical design standards."
+    ],
+    tech: ["Agentic RAG", "AWS EKS", "Vector Databases", "Bedrock Agents", "Distributed Queues", "Terraform"]
   }
-];
+};
+
+export const featuredProject = {
+  title: "Nova HR Assistant",
+  subtitle: "Multi-Tenant SaaS + AI Platform",
+  bullets: [
+    "AWS Cognito User Pools & RBAC",
+    "PostgreSQL dynamic schema isolation",
+    "Amazon Bedrock GenAI integration",
+    "Kubernetes (EKS) container deployments",
+    "Optimized RAG data routing pipeline"
+  ],
+  stats: [
+    { label: "Lines written", value: "3,000+ backend" },
+    { label: "API Endpoints", value: "20+ REST APIs" },
+    { label: "Security model", value: "RBAC Enabled" },
+    { label: "Architecture", value: "Multi-Tenant" }
+  ],
+  github: "https://github.com/BinduSatya",
+  liveDemo: "https://github.com/BinduSatya"
+};
 
 export const projects = [
   {

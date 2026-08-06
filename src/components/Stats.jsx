@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { GithubIcon } from './BrandIcons';
 import { Code, Flame, Calendar, Award, Briefcase } from 'lucide-react';
 import SectionTitle from './SectionTitle';
+import { statsMetrics, currentlyBuilding } from '../data/portfolio';
 
 // Custom CountUp Component with native IntersectionObserver for smooth entry animation
 const CountUp = ({ to, duration = 1500, suffix = "" }) => {
@@ -90,43 +91,17 @@ const Stats = () => {
     }
   };
 
-  const metrics = [
-    {
-      label: "GitHub Contributions",
-      value: "1200",
-      suffix: "+",
-      sub: "Commits & PRs this year",
-      icon: <GithubIcon size={20} className="text-[var(--color-primary)]" />
-    },
-    {
-      label: "LeetCode Solved",
-      value: "700",
-      suffix: "+",
-      sub: "Data Structures & Algorithms",
-      icon: <Code size={20} className="text-[var(--color-secondary)]" />
-    },
-    {
-      label: "Peak Rating",
-      value: "1658",
-      suffix: "",
-      sub: "Competitive rating (Top 17%)",
-      icon: <Flame size={20} className="text-[var(--color-accent)]" />
-    },
-    {
-      label: "Projects Completed",
-      value: "15",
-      suffix: "+",
-      sub: "WebApps & System builds",
-      icon: <Award size={20} className="text-[var(--color-success)]" />
-    },
-    {
-      label: "Industry Experience",
-      value: "1",
-      suffix: "+ Years",
-      sub: "SaaS & AI Backend builds",
-      icon: <Briefcase size={20} className="text-[var(--color-secondary)]" />
+  // Helper mapping icon keys to actual React SVGs
+  const resolveIcon = (iconKey) => {
+    switch (iconKey) {
+      case 'github': return <GithubIcon size={20} className="text-[var(--color-primary)]" />;
+      case 'code': return <Code size={20} className="text-[var(--color-secondary)]" />;
+      case 'flame': return <Flame size={20} className="text-[var(--color-accent)]" />;
+      case 'award': return <Award size={20} className="text-[var(--color-success)]" />;
+      case 'briefcase': return <Briefcase size={20} className="text-[var(--color-secondary)]" />;
+      default: return <Code size={20} />;
     }
-  ];
+  };
 
   return (
     <section id="stats" className="relative scroll-mt-24">
@@ -196,14 +171,14 @@ const Stats = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="flex flex-col gap-4"
         >
-          {metrics.map((metric, idx) => (
+          {statsMetrics.map((metric, idx) => (
             <div 
               key={idx}
               className="project-card p-4 flex items-center justify-between border border-[rgba(255,255,255,0.04)] bg-[var(--color-bg-card)]/30 hover:bg-[var(--color-bg-card)] transition-all group"
             >
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-lg bg-[rgba(255,255,255,0.03)] flex items-center justify-center border border-[rgba(255,255,255,0.05)] group-hover:border-[var(--color-primary)]/20 transition-all">
-                  {metric.icon}
+                  {resolveIcon(metric.iconKey)}
                 </div>
                 <div>
                   <h4 className="code-text text-[11px] text-[var(--color-text-muted)] uppercase tracking-wider">
@@ -237,12 +212,7 @@ const Stats = () => {
           Currently Building
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[
-            "Multi-Tenant AI SaaS Platform",
-            "Amazon Bedrock Knowledge Base Integration",
-            "Distributed Document Ingestion Pipeline",
-            "AI-103 Certification Preparation"
-          ].map((item, idx) => (
+          {currentlyBuilding.map((item, idx) => (
             <div 
               key={idx} 
               className="bg-[rgba(255,255,255,0.01)] border border-[rgba(255,255,255,0.03)] rounded-xl p-4 flex items-start gap-3 hover:border-[var(--color-secondary)]/20 transition-all group"

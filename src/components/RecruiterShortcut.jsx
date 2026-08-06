@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, FileText, Download, Mail, Award, CheckCircle2 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
-import { personalInfo } from '../data/portfolio';
+import { personalInfo, whyHireMe } from '../data/portfolio';
 
 const RecruiterShortcut = ({ isOpen, onClose }) => {
   return (
@@ -82,12 +82,7 @@ const RecruiterShortcut = ({ isOpen, onClose }) => {
                   // Production Accomplishments
                 </h3>
                 <ul className="space-y-2.5">
-                  {[
-                    "Designed multi-tenant SaaS platform on AWS reducing onboarding effort by 60%.",
-                    "Optimized PostgreSQL queries and schemas, reducing retrieval latency by 70%.",
-                    "Engineered asynchronous data ingestion pipelines with real-time status indexing.",
-                    "700+ LeetCode problems solved with 1658 peak competitive rating."
-                  ].map((item, idx) => (
+                  {whyHireMe.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-3 text-sm text-[var(--color-text-secondary)]">
                       <CheckCircle2 size={16} className="text-[var(--color-primary)] mt-0.5 flex-shrink-0" />
                       <span className="leading-relaxed">{item}</span>

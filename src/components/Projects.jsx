@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FileCode, Globe, Shield, Terminal, ArrowRight, Play, ExternalLink, X, BookOpen, Layers, CheckCircle2 } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
-import { projects } from '../data/portfolio';
+import { projects, featuredProject } from '../data/portfolio';
 import SectionTitle from './SectionTitle';
 
 // Animated SVG Diagram Components for System Design Highlights
@@ -292,25 +292,7 @@ const CaseStudyView = ({ onClose }) => (
 const Projects = () => {
   const [modalType, setModalType] = useState(null); // null | 'novarag' | 'multitenant' | 'pipeline' | 'auth' | 'casestudy'
 
-  const featuredProject = {
-    title: "Nova HR Assistant",
-    subtitle: "Multi-Tenant SaaS + AI Platform",
-    bullets: [
-      "AWS Cognito User Pools & RBAC",
-      "PostgreSQL dynamic schema isolation",
-      "Amazon Bedrock GenAI integration",
-      "Kubernetes (EKS) container deployments",
-      "Optimized RAG data routing pipeline"
-    ],
-    stats: [
-      { label: "Lines written", value: "3,000+ backend" },
-      { label: "API Endpoints", value: "20+ REST APIs" },
-      { label: "Security model", value: "RBAC Enabled" },
-      { label: "Architecture", value: "Multi-Tenant" }
-    ],
-    github: "https://github.com/BinduSatya",
-    liveDemo: "https://github.com/BinduSatya"
-  };
+
 
   const otherProjects = projects.filter(p => p.title.toLowerCase() !== "multi-tenant ai hr assistant");
 

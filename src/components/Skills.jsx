@@ -2,50 +2,21 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Cpu, Globe, Server, Database, Cloud, Box, BrainCircuit } from 'lucide-react';
 import SectionTitle from './SectionTitle';
+import { technicalDepth, techStack } from '../data/portfolio';
 
 const Skills = () => {
-  const technicalDepth = [
-    { title: "Multi-Tenant SaaS Platforms", desc: "Designing isolated client data schemas, tenant authorization policies, and automated client onboarding pipelines." },
-    { title: "Distributed Systems", desc: "Building scalable backend microservices running asynchronous jobs and inter-service coordination." },
-    { title: "ETL Pipelines", desc: "Optimizing relational data pipelines, cleaning logs, and processing structured/unstructured datasets with high reliability." },
-    { title: "AI Agents", desc: "Constructing stateful automation agents executing complex tool calls and reasoning over documents." },
-    { title: "RAG Systems", desc: "Integrating vector search indices with generative LLMs to extract contextual facts from private document vaults." },
-    { title: "Cloud Infrastructure", desc: "Scaling systems on AWS with focus on containerized pods, identity pools, and serverless compute." },
-    { title: "Backend APIs", desc: "Designing performant REST APIs with secure JWT token handshakes and robust role-based routing (RBAC)." }
-  ];
-
-  const techStack = [
-    {
-      category: "Frontend",
-      techs: ["React", "JavaScript", "HTML5 / CSS3", "TailwindCSS"],
-      icon: <Globe className="text-[var(--color-primary)]" size={20} />
-    },
-    {
-      category: "Backend",
-      techs: ["FastAPI", "Python", "REST APIs", "JWT Auth / RBAC"],
-      icon: <Server className="text-[var(--color-secondary)]" size={20} />
-    },
-    {
-      category: "Database",
-      techs: ["PostgreSQL", "SQLAlchemy", "Redis", "Vector Databases"],
-      icon: <Database className="text-[var(--color-accent)]" size={20} />
-    },
-    {
-      category: "Cloud",
-      techs: ["AWS (S3, RDS, Lambda)", "Azure", "Terraform", "GitHub Actions"],
-      icon: <Cloud className="text-[var(--color-success)]" size={20} />
-    },
-    {
-      category: "Container",
-      techs: ["Kubernetes", "Docker"],
-      icon: <Box className="text-[var(--color-warning)]" size={20} />
-    },
-    {
-      category: "AI & LLM",
-      techs: ["Amazon Bedrock", "Google Gemini", "OpenAI APIs", "RAG / LLMs"],
-      icon: <BrainCircuit className="text-[var(--color-primary)]" size={20} />
+  // Helper to map string icon keys to Lucide React SVG components
+  const resolveIcon = (iconKey) => {
+    switch (iconKey) {
+      case 'globe': return <Globe className="text-[var(--color-primary)]" size={20} />;
+      case 'server': return <Server className="text-[var(--color-secondary)]" size={20} />;
+      case 'database': return <Database className="text-[var(--color-accent)]" size={20} />;
+      case 'cloud': return <Cloud className="text-[var(--color-success)]" size={20} />;
+      case 'box': return <Box className="text-[var(--color-warning)]" size={20} />;
+      case 'brain': return <BrainCircuit className="text-[var(--color-primary)]" size={20} />;
+      default: return <Cpu size={20} />;
     }
-  ];
+  };
 
   return (
     <section id="skills" className="relative scroll-mt-24">
@@ -117,7 +88,7 @@ const Skills = () => {
               >
                 <div>
                   <div className="flex items-center gap-2.5 mb-4 border-b border-[rgba(255,255,255,0.04)] pb-2.5">
-                    {stack.icon}
+                    {resolveIcon(stack.iconKey)}
                     <h4 className="font-heading font-bold text-sm text-[var(--color-text-primary)] uppercase tracking-wider">
                       {stack.category}
                     </h4>

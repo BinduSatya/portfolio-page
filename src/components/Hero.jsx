@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
 import { Mail } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
-import { personalInfo } from '../data/portfolio';
+import { personalInfo, whyHireMe, productionSystems } from '../data/portfolio';
 
 const Hero = () => {
   const [scrollY, setScrollY] = useState(0);
@@ -94,13 +94,7 @@ const Hero = () => {
             Production Impact ("Why Hire Me?")
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {[
-              "Reduced customer onboarding effort by 60%",
-              "Reduced document retrieval latency by 70%",
-              "Built enterprise multi-tenant SaaS platforms on AWS",
-              "700+ LeetCode problems solved (Peak Rating: 1658)",
-              "NIT Warangal Graduate"
-            ].map((impact, idx) => (
+            {whyHireMe.map((impact, idx) => (
               <div key={idx} className="flex items-start gap-3">
                 <span className="text-[var(--color-primary)] font-bold text-lg leading-none">✓</span>
                 <span className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{impact}</span>
@@ -130,12 +124,7 @@ const Hero = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[rgba(255,255,255,0.03)] text-[var(--color-text-secondary)]">
-                {[
-                  { name: "Multi-Tenant SaaS", scale: "Enterprise Grade", tech: "FastAPI + PostgreSQL" },
-                  { name: "RAG Platform", scale: "Production", tech: "Bedrock + AWS" },
-                  { name: "ETL Pipeline", scale: "Enterprise Data", tech: "SQL + Python" },
-                  { name: "AI Video Pipeline", scale: "100% Automated", tech: "Gemini + Groq + Actions" }
-                ].map((row, idx) => (
+                {productionSystems.map((row, idx) => (
                   <tr key={idx} className="hover:bg-[rgba(255,255,255,0.02)] transition-colors">
                     <td className="p-3 pl-4 font-bold text-[var(--color-text-primary)]">{row.name}</td>
                     <td className="p-3 text-[var(--color-secondary)]">{row.scale}</td>
