@@ -1,20 +1,19 @@
 import React from 'react';
 import { 
-  Terminal, FileCode, MonitorSmartphone, Database, Server, 
-  Cloud, Code2, Globe, Cpu, Layout, GitBranch,
-  Send, Briefcase, Award, GraduationCap, Code
+  Terminal, FileCode, Database, Server, 
+  Cloud, Cpu, GitBranch, Code, Shield, Key
 } from 'lucide-react';
 import { GithubIcon } from '../components/BrandIcons';
 
 export const personalInfo = {
   name: "Bindu Satya Amarnadh Bellamkonda",
   title: "Software Engineer",
-  subtitle: "Building PostgreSQL-backed multi-tenant systems, asynchronous data pipelines, and AI-powered applications.",
+  subtitle: "Software Engineer building scalable backend systems, multi-tenant SaaS platforms, and AI-powered applications on AWS. Experienced in PostgreSQL, FastAPI, distributed systems, and cloud-native architectures.",
   roles: [
-    "Software Engineer",
-    "AI Engineer",
     "Backend Engineer",
-    "Data Engineer"
+    "AI Engineer",
+    "Software Engineer",
+    "Building Scalable Backend & AI Systems"
   ],
   email: "bsamarnadh@gmail.com",
   github: "https://github.com/BinduSatya",
@@ -25,7 +24,7 @@ export const personalInfo = {
 };
 
 export const about = {
-  summary: "Software Engineer with experience building PostgreSQL-backed multi-tenant SaaS systems, asynchronous data ingestion pipelines, and AI-powered automation on AWS infrastructure. Experienced with distributed backend services, robust ETL workflows, and automation orchestration.",
+  summary: "Software Engineer currently building enterprise SaaS products at BizAcuity Solutions. I specialize in backend engineering, multi-tenant architectures, PostgreSQL optimization, distributed systems, and AI-powered applications. My work focuses on designing scalable cloud-native systems that support secure tenant isolation, asynchronous processing, and large-scale document intelligence workflows. Previously worked as a Data Engineer Intern at Axis Bank, where I developed reusable ETL components and optimized enterprise data pipelines.",
   yearsExperience: "1+",
   projectsCompleted: "15+",
   technologiesUsed: "25+"
@@ -33,51 +32,52 @@ export const about = {
 
 export const skills = [
   {
-    category: "Languages",
+    category: "Languages & Frameworks",
     items: [
       { name: "Python", icon: <Terminal size={20} /> },
+      { name: "FastAPI", icon: <Server size={20} /> },
       { name: "SQL", icon: <Database size={20} /> },
       { name: "C++", icon: <Code size={20} /> },
-      { name: "JavaScript", icon: <FileCode size={20} /> },
-      { name: "Java", icon: <Code size={20} /> }
+      { name: "JavaScript", icon: <FileCode size={20} /> }
     ]
   },
   {
     category: "Backend & Systems",
     items: [
-      { name: "FastAPI", icon: <Server size={20} /> },
       { name: "REST APIs", icon: <Server size={20} /> },
-      { name: "Websockets", icon: <Globe size={20} /> },
+      { name: "JWT Authentication", icon: <Key size={20} /> },
+      { name: "RBAC", icon: <Shield size={20} /> },
       { name: "Microservices", icon: <Cpu size={20} /> },
       { name: "Distributed Systems", icon: <GitBranch size={20} /> }
     ]
   },
   {
-    category: "Databases",
+    category: "Databases & AI",
     items: [
       { name: "PostgreSQL", icon: <Database size={20} /> },
+      { name: "SQLAlchemy", icon: <Database size={20} /> },
       { name: "Redis", icon: <Database size={20} /> },
-      { name: "MongoDB", icon: <Database size={20} /> },
-      { name: "Oracle", icon: <Database size={20} /> }
+      { name: "Vector Databases", icon: <Database size={20} /> },
+      { name: "RAG", icon: <Cpu size={20} /> },
+      { name: "LLMs", icon: <Cpu size={20} /> }
     ]
   },
   {
-    category: "Cloud Services",
+    category: "Cloud & DevOps",
     items: [
       { name: "AWS", icon: <Cloud size={20} /> },
-      { name: "Amazon RDS", icon: <Database size={20} /> },
-      { name: "DynamoDB", icon: <Database size={20} /> },
-      { name: "S3", icon: <Cloud size={20} /> },
-      { name: "Lambda", icon: <Cpu size={20} /> },
-      { name: "Kubernetes", icon: <Cloud size={20} /> }
+      { name: "Azure", icon: <Cloud size={20} /> },
+      { name: "Docker", icon: <Cloud size={20} /> },
+      { name: "Kubernetes", icon: <Cloud size={20} /> },
+      { name: "Terraform", icon: <GitBranch size={20} /> },
+      { name: "GitHub Actions", icon: <GitBranch size={20} /> }
     ]
   },
   {
-    category: "Tools & ETL",
+    category: "Data Engineering & ETL",
     items: [
-      { name: "GitHub", icon: <GithubIcon size={20} /> },
-      { name: "Git", icon: <GitBranch size={20} /> },
-      { name: "Informatica", icon: <Server size={20} /> }
+      { name: "ETL", icon: <Server size={20} /> },
+      { name: "Data Engineering", icon: <Database size={20} /> }
     ]
   }
 ];
@@ -90,9 +90,9 @@ export const experience = [
     duration: "July 2025 - Present",
     description: "Architecting multi-tenant SaaS products and high-volume pipeline components.",
     achievements: [
-      "Designed and built a multi-tenant SaaS platform on AWS supporting tenant isolation, RBAC, and secure authentication, reducing onboarding effort by 60% across enterprise customers.",
-      "Designed and maintained PostgreSQL data models, multi-tenant schemas, reducing document retrieval time by 70% while enabling semantic search across enterprise knowledge bases.",
-      "Built asynchronous document ingestion pipelines using queues and event-driven workflows, enabling real-time processing visibility and reducing manual intervention during large-scale uploads."
+      "Designed and implemented a multi-tenant SaaS platform supporting RBAC, Cognito authentication, and tenant isolation, reducing customer onboarding effort by 60%.",
+      "Developed asynchronous document ingestion pipelines processing thousands of enterprise documents with real-time status tracking and automated knowledge-base indexing.",
+      "Optimized PostgreSQL schemas and indexing strategies, reducing document retrieval latency by 70%."
     ]
   },
   {
@@ -110,43 +110,30 @@ export const experience = [
 
 export const projects = [
   {
+    title: "Multi-Tenant AI HR Assistant",
+    description: "Multi-tenant AI-powered HR assistant built using FastAPI, PostgreSQL, AWS Cognito, Amazon Bedrock, and Kubernetes.",
+    image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    techStack: ["FastAPI", "PostgreSQL", "AWS Cognito", "Amazon Bedrock", "Kubernetes"],
+    github: "https://github.com/BinduSatya",
+    liveDemo: "https://github.com/BinduSatya",
+    overview: "A multi-tenant, AI-powered HR assistant designed to streamline enterprise HR workflows, question answering, and document search.",
+    problem: "Developing an enterprise-grade HR platform that enforces strict tenant isolation, role-based access control, and real-time document processing at scale.",
+    architecture: "FastAPI REST API deployed on AWS EKS (Kubernetes) using PostgreSQL schema isolation, Cognito user pools for RBAC, and Bedrock LLM models for search.",
+    technologies: "FastAPI, PostgreSQL, AWS Cognito, Amazon Bedrock, Kubernetes, PGVector, RAG.",
+    results: "• Multi-tenant architecture\n• RBAC authorization\n• RAG document retrieval\n• AWS deployment\n• Real-time document ingestion"
+  },
+  {
     title: "DaileeCode",
-    description: "An autonomous content production pipeline fetching LeetCode POTD, generating AI solutions, rendering video with narration and subtitles, and publishing to YouTube daily.",
+    description: "Automated pipeline generating and publishing coding videos from LeetCode problems.",
     image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    techStack: ["Python", "Groq LLM", "YouTube API", "GitHub Actions"],
+    techStack: ["Python", "Groq", "Gemini", "MoviePy", "YouTube API", "GitHub Actions"],
     github: "https://github.com/BinduSatya/DaileeCode",
     liveDemo: "https://github.com/BinduSatya/DaileeCode",
-    overview: "A fully autonomous video content generation pipeline.",
-    problem: "Content generation, scripting, voiceover, editing, and publishing is highly time-consuming.",
-    architecture: "Python-based microservice orchestrating Groq LLM, Google TTS, MoviePy for rendering, and YouTube Data API with tenacity retry handling and GitHub Actions cron scheduling.",
-    technologies: "Python, Groq LLM, Google TTS, MoviePy, YouTube API, GitHub Actions.",
-    results: "Reduced manual creation effort by 95% and generated 20+ completely automated videos."
-  },
-  {
-    title: "Real_Doc",
-    description: "A real-time collaborative document editor featuring conflict-free replicated data types (CRDTs), session version history, and active multi-user presence.",
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    techStack: ["React", "Node.js", "WebSockets", "CRDTs"],
-    github: "https://github.com/BinduSatya/Real_Doc",
-    liveDemo: "https://github.com/BinduSatya/Real_Doc",
-    overview: "Distributed text editor for conflict-free multi-user coordination.",
-    problem: "Real-time editing conflicts and syncing delays in distributed text applications.",
-    architecture: "React frontend communicating via WebSockets to a Node.js backend. Uses CRDT document models to ensure reliable concurrent updates.",
-    technologies: "React, Node.js, WebSockets, Express.",
-    results: "Enabled real-time writing coordination under 50ms latency."
-  },
-  {
-    title: "QueazyLearn",
-    description: "An AI-powered interview prep platform generating role-specific questions and progressive, beginner-friendly explanations.",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    techStack: ["React", "Node.js", "Express", "Gemini AI", "MongoDB"],
-    github: "https://github.com/BinduSatya/QueazyLearn",
-    liveDemo: "https://github.com/BinduSatya/QueazyLearn",
-    overview: "AI-assisted technical interview training utility.",
-    problem: "Recruiting preparation tools rely on static questions and do not give dynamic hints or progress indicators.",
-    architecture: "Express backend connected to Google Gemini API for custom prompts, Cloudinary for file asset uploads, and MongoDB database storage.",
-    technologies: "React, Node.js, Express, MongoDB, Cloudinary, Google Gen AI.",
-    results: "Helped simulate dynamic mock interviews for various technical categories."
+    overview: "An autonomous content production pipeline fetching LeetCode POTD, generating AI solutions, rendering video with narration/subtitles, and publishing to YouTube daily.",
+    problem: "Manual scripting, video editing, voiceover recording, and publishing daily LeetCode solution videos is extremely tedious.",
+    architecture: "Python orchestrator triggered by GitHub Actions cron. Queries LeetCode, passes prompts to Groq and Gemini for video scripts and solutions, synthesizes voice, edits using MoviePy, and uploads via YouTube API.",
+    technologies: "Python, Groq LLM, Gemini, MoviePy, YouTube Data API, GitHub Actions.",
+    results: "Achieved a 100% automated content generation workflow with zero manual intervention required."
   },
   {
     title: "ZeroTouch Reimbursement System",
@@ -162,29 +149,42 @@ export const projects = [
     results: "Reduced claim processing times from 15 minutes to under 1 minute."
   },
   {
-    title: "GOPURAM",
-    description: "A personalized full-stack social networking platform integrating real-time chat, P2P video calling (WebRTC), and encrypted memory sharing.",
-    image: "https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    techStack: ["React", "Node.js", "Express", "WebSockets", "WebRTC"],
-    github: "https://github.com/BinduSatya/GOPURAM",
-    liveDemo: "https://github.com/BinduSatya/GOPURAM",
-    overview: "Real-time communication and social interface.",
-    problem: "Existing platforms often lock media assets or impose tracking algorithms.",
-    architecture: "React interface using WebRTC for serverless peer-to-peer media streams, WebSockets for message handshakes, and Express server routing.",
-    technologies: "React, Node.js, Express, WebRTC, Socket.io.",
-    results: "Supports seamless high-definition media channels and encrypted chats."
+    title: "Developer Portfolio Website",
+    description: "A modern, highly interactive, and responsive developer portfolio featuring fluid animations and a code-editor workspace presentation.",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    techStack: ["React", "Framer Motion", "Vite", "CSS Grid"],
+    github: "https://github.com/BinduSatya/portfolio-page",
+    liveDemo: "https://github.com/BinduSatya/portfolio-page",
+    overview: "Premium developer portfolio showcasing active projects, skill matrix, and professional experience in an IDE-like interface.",
+    problem: "Standard static resume portfolios fail to engage tech recruiters or show off frontend design capability.",
+    architecture: "Vite React application leveraging Framer Motion for custom animations, Tailwind-like custom styling, Lucide icons, and interactive mock IDE workspace.",
+    technologies: "React, Framer Motion, Vanilla CSS, Vite, HTML5.",
+    results: "Creates a striking first impression for recruiters with a responsive, interactive, and modern layout."
+  }
+];
+
+export const achievements = [
+  {
+    title: "Runner-up, BizAcuity Hackathon",
+    provider: "BizAcuity Solutions",
+    year: "Dec 2025"
+  },
+  {
+    title: "700+ LeetCode Problems Solved",
+    provider: "LeetCode",
+    year: "Peak Rating: 1658"
   }
 ];
 
 export const certifications = [
   {
-    title: "Runner-up – BizAcuity Hackathon",
-    provider: "BizAcuity Solutions",
-    year: "Dec 2025"
+    title: "AWS Certified Developer – Associate",
+    provider: "Amazon Web Services (AWS)",
+    year: "In Progress"
   },
   {
-    title: "LeetCode: 1658 Rating (Top 17%)",
-    provider: "LeetCode",
-    year: "600+ Solved"
+    title: "Microsoft Certified: Azure Fundamentals",
+    provider: "Microsoft",
+    year: "In Progress"
   }
 ];

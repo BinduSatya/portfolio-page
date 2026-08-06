@@ -22,10 +22,10 @@ const Resume = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
           <div className="lg:col-span-2 space-y-6">
             <h3 className="text-2xl font-heading font-bold text-[var(--color-text-primary)]">
-              Looking for a Software or Backend Engineer?
+              Seeking Backend Software Engineering Opportunities
             </h3>
             <p className="body-text text-base leading-relaxed">
-              My technical background covers building PostgreSQL-backed multi-tenant systems, high-performance distributed backend architectures, and infrastructure automation using AWS. Get the complete picture of my qualifications, academic background, and tech stack in a print-ready format.
+              As a dedicated <strong>Backend Engineer</strong> and <strong>Software Engineer</strong>, my primary focus is <strong>SaaS Platform Development</strong>, architecting <strong>Distributed Systems</strong>, and building robust systems as an <strong>AI Engineer</strong>. I regularly design scalable microservices as a <strong>Python Developer</strong>, <strong>FastAPI Developer</strong>, <strong>PostgreSQL Engineer</strong>, and <strong>AWS Engineer</strong>. Download my resume for a comprehensive summary of my qualifications as a <strong>Cloud Engineer</strong>.
             </p>
             
             <div className="flex flex-wrap gap-6 text-sm text-[var(--color-text-secondary)] code-text">

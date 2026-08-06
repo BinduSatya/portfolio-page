@@ -91,16 +91,16 @@ const About = () => {
           
           <div className="space-y-4 code-text text-sm md:text-base leading-relaxed">
             <p className="text-[var(--color-text-secondary)]">
-              <span className="text-[var(--color-accent)]">&gt;</span> <span className="font-bold text-[var(--color-text-primary)]">CS Fundamentals:</span> Solved <span className="text-[var(--color-primary)] font-semibold">700+ problems on LeetCode</span> (Rating: 1650+). Means I can invert a binary tree in my sleep, though I still double-check StackOverflow for basic date string parsing.
+              <span className="text-[var(--color-accent)]">&gt;</span> <span className="font-bold text-[var(--color-text-primary)]">CS Fundamentals:</span> 700+ LeetCode problems solved with a peak rating of 1650+.
             </p>
             <p className="text-[var(--color-text-secondary)]">
-              <span className="text-[var(--color-accent)]">&gt;</span> <span className="font-bold text-[var(--color-text-primary)]">Data Reliability:</span> Built PostgreSQL-backed multi-tenant services. Rest assured, tenant data will remain strictly segregated, and indexing queries is my love language.
+              <span className="text-[var(--color-accent)]">&gt;</span> <span className="font-bold text-[var(--color-text-primary)]">Data Engineering:</span> Designed PostgreSQL-backed multi-tenant systems with strict tenant isolation and optimized query performance.
             </p>
             <p className="text-[var(--color-text-secondary)]">
-              <span className="text-[var(--color-accent)]">&gt;</span> <span className="font-bold text-[var(--color-text-primary)]">ETL Architecture:</span> Optimized distributed pipelines at Axis Bank. Cleaned, transformed, and mapped massive datasets with zero memory leaks (mostly).
+              <span className="text-[var(--color-accent)]">&gt;</span> <span className="font-bold text-[var(--color-text-primary)]">ETL Architecture:</span> Built and optimized enterprise data pipelines handling large-scale structured datasets.
             </p>
             <p className="text-[var(--color-text-secondary)]">
-              <span className="text-[var(--color-accent)]">&gt;</span> <span className="font-bold text-[var(--color-text-primary)]">Cloud Architecture:</span> Build, scale, and automate using AWS and Azure infrastructure. I respect IAM roles and promise never to leave an open S3 bucket.
+              <span className="text-[var(--color-accent)]">&gt;</span> <span className="font-bold text-[var(--color-text-primary)]">Cloud Engineering:</span> Experienced with AWS services including RDS, S3, Lambda, DynamoDB, and Kubernetes deployments.
             </p>
           </div>
         </motion.div>

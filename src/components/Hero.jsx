@@ -84,6 +84,33 @@ const Hero = () => {
           {personalInfo.subtitle}
         </motion.p>
 
+        {/* Recruiter Quick Info Cards */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.45 }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-3xl mb-10 mt-2"
+        >
+          {[
+            { label: "Role", value: "Backend Engineer", color: "var(--color-primary)" },
+            { label: "Experience", value: "1+ Year", color: "var(--color-secondary)" },
+            { label: "Domain", value: "SaaS + AI + Cloud", color: "var(--color-accent)" },
+            { label: "Stack", value: "Python / FastAPI / PostgreSQL / AWS", color: "var(--color-primary)" }
+          ].map((item, idx) => (
+            <div 
+              key={idx} 
+              className="bg-[var(--color-bg-card)]/50 border border-[rgba(255,255,255,0.05)] rounded-xl p-4 text-center hover:border-[rgba(255,255,255,0.1)] hover:bg-[var(--color-bg-card)] transition-all group"
+            >
+              <span className="block text-xs code-text text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
+                {item.label}
+              </span>
+              <span className="font-heading font-semibold text-sm md:text-base text-[var(--color-text-primary)] group-hover:text-[var(--color-primary)] transition-colors">
+                {item.value}
+              </span>
+            </div>
+          ))}
+        </motion.div>
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -93,9 +120,8 @@ const Hero = () => {
           <a href="#projects" className="btn-primary px-8 py-4 w-full sm:w-auto text-center code-text">
             View Projects
           </a>
-          <a href="#contact" className="btn-secondary px-8 py-4 w-full sm:w-auto text-center code-text flex items-center justify-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[var(--color-primary)] animate-pulse"></span>
-            Available for opportunities
+          <a href="/resume.pdf" download="Bindu_Satya_Amarnadh_Resume.pdf" className="btn-secondary px-8 py-4 w-full sm:w-auto text-center code-text flex items-center justify-center gap-2">
+            Download Resume
           </a>
         </motion.div>
 
