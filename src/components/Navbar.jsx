@@ -64,12 +64,15 @@ const Navbar = () => {
       {/* Top-Left Floating Profile Pill (appears on scroll) */}
       <AnimatePresence>
         {isScrolled && (
-          <motion.div
+          <motion.button
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            whileHover={{ scale: 1.05, borderColor: "rgba(0, 255, 156, 0.3)" }}
+            whileTap={{ scale: 0.95 }}
             initial={{ opacity: 0, x: -30, y: -10 }}
             animate={{ opacity: 1, x: 0, y: 0 }}
             exit={{ opacity: 0, x: -30, y: -10 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="fixed top-6 left-6 z-50 flex items-center gap-3 bg-[var(--color-bg-card)]/80 backdrop-blur-md border border-[rgba(255,255,255,0.05)] px-4 py-2 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.4)]"
+            className="fixed top-6 left-6 z-50 flex items-center gap-3 bg-[var(--color-bg-card)]/80 backdrop-blur-md border border-[rgba(255,255,255,0.05)] px-4 py-2 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.4)] cursor-none"
           >
             {/* Morphing Avatar Target */}
             <motion.img 
@@ -81,7 +84,7 @@ const Navbar = () => {
             <span className="text-sm font-heading font-bold text-[var(--color-text-primary)] whitespace-nowrap code-text">
               BSAmarnadh
             </span>
-          </motion.div>
+          </motion.button>
         )}
       </AnimatePresence>
 
