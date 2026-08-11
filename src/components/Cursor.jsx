@@ -1,64 +1,90 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+// import React, { useEffect } from 'react';
+// import {
+//   motion,
+//   useMotionValue,
+//   useSpring,
+//   useTransform
+// } from 'framer-motion';
 
-const Cursor = () => {
-  const [mousePosition, setMousePosition] = useState({
-    x: 0,
-    y: 0
-  });
-  
-  const [isHovering, setIsHovering] = useState(false);
+// const Cursor = () => {
+//   const mouseX = useMotionValue(0);
+//   const mouseY = useMotionValue(0);
 
-  useEffect(() => {
-    const updateMousePosition = (e) => {
-      setMousePosition({
-        x: e.clientX,
-        y: e.clientY
-      });
-    };
+//   const [isHovering, setIsHovering] = React.useState(false);
 
-    const handleMouseOver = (e) => {
-      if (
-        e.target.tagName.toLowerCase() === 'button' ||
-        e.target.tagName.toLowerCase() === 'a' ||
-        e.target.closest('button') ||
-        e.target.closest('a') ||
-        e.target.classList.contains('project-card')
-      ) {
-        setIsHovering(true);
-      } else {
-        setIsHovering(false);
-      }
-    };
+//   const cursorX = useSpring(mouseX, {
+//     stiffness: 19500,
+//     damping: 30,
+//     mass: 0.01
+//   });
 
-    window.addEventListener('mousemove', updateMousePosition);
-    window.addEventListener('mouseover', handleMouseOver);
+//   const cursorY = useSpring(mouseY, {
+//     stiffness: 500,
+//     damping: 30,
+//     mass: 0.2
+//   });
 
-    return () => {
-      window.removeEventListener('mousemove', updateMousePosition);
-      window.removeEventListener('mouseover', handleMouseOver);
-    };
-  }, []);
+//   useEffect(() => {
+//     const updateMousePosition = (e) => {
+//       mouseX.set(e.clientX - 5);
+//       mouseY.set(e.clientY - 5);
+//     };
 
-  return (
-    <motion.div
-      className="fixed top-0 left-0 w-2.5 h-2.5 bg-[var(--color-primary)] rounded-full pointer-events-none z-[9999] mix-blend-screen"
-      animate={{
-        x: mousePosition.x - 5,
-        y: mousePosition.y - 5,
-        scale: isHovering ? 2 : 1,
-        opacity: isHovering ? 0.8 : 0.4,
-      }}
-      transition={{
-        type: "tween",
-        ease: "backOut",
-        duration: 0.15
-      }}
-      style={{
-        boxShadow: "0 0 10px rgba(0, 255, 156, 0.8)"
-      }}
-    />
-  );
-};
+//     const handleMouseOver = (e) => {
+//       const target = e.target;
 
-export default Cursor;
+//       const interactive =
+//         target.closest('button') ||
+//         target.closest('a') ||
+//         target.closest('.project-card');
+
+//       setIsHovering(Boolean(interactive));
+//     };
+
+//     window.addEventListener('mousemove', updateMousePosition, {
+//       passive: true
+//     });
+
+//     window.addEventListener('mouseover', handleMouseOver, {
+//       passive: true
+//     });
+
+//     return () => {
+//       window.removeEventListener('mousemove', updateMousePosition);
+//       window.removeEventListener('mouseover', handleMouseOver);
+//     };
+//   }, [mouseX, mouseY]);
+
+//   return (
+//     <motion.div
+//       className="
+//         fixed
+//         top-0
+//         left-0
+//         w-2.5
+//         h-2.5
+//         bg-[var(--color-primary)]
+//         rounded-full
+//         pointer-events-none
+//         z-[9999]
+//         mix-blend-screen
+//       "
+//       style={{
+//         x: cursorX,
+//         y: cursorY,
+//         boxShadow: '0 0 10px rgba(0, 255, 156, 0.8)'
+//       }}
+//       animate={{
+//         scale: isHovering ? 2 : 1,
+//         opacity: isHovering ? 0.8 : 0.4
+//       }}
+//       transition={{
+//         type: 'tween',
+//         ease: 'backOut',
+//         duration: 0.50
+//       }}
+//     />
+//   );
+// };
+
+// export default Cursor;

@@ -73,11 +73,8 @@ const Skills = () => {
           <div>
             <h3 className="text-xl font-heading font-bold text-[var(--color-text-primary)] mb-2 flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-secondary)]"></span>
-              Visual Tech Stack
+              Tech Stack
             </h3>
-            <p className="body-text text-sm mb-6">
-              Grouped dynamically by system components and layers.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

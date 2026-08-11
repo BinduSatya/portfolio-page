@@ -8,7 +8,7 @@ export const personalInfo = {
     "Backend Engineer",
     "AI Engineer",
     "Software Engineer",
-    "Building Scalable Backend & AI Systems"
+    "Data Engineer"
   ],
   email: "bsamarnadh@gmail.com",
   github: "https://github.com/BinduSatya",
@@ -21,7 +21,7 @@ export const personalInfo = {
 export const about = {
   summary: "Software Engineer currently building enterprise SaaS products at BizAcuity Solutions. I specialize in backend engineering, multi-tenant architectures, PostgreSQL optimization, distributed systems, and AI-powered applications. My work focuses on designing scalable cloud-native systems that support secure tenant isolation, asynchronous processing, and large-scale document intelligence workflows. Previously worked as a Data Engineer Intern at Axis Bank, where I developed reusable ETL components and optimized enterprise data pipelines.",
   yearsExperience: "1+",
-  projectsCompleted: "15+",
+  projectsCompleted: "10+",
   technologiesUsed: "25+"
 };
 
@@ -30,14 +30,29 @@ export const whyHireMe = [
   "Reduced document retrieval latency by 70%",
   "Built enterprise multi-tenant SaaS platforms on AWS",
   "700+ LeetCode problems solved (Peak Rating: 1658)",
-  "NIT Warangal Graduate"
 ];
 
 export const productionSystems = [
-  { name: "Multi-Tenant SaaS", scale: "Enterprise Grade", tech: "FastAPI + PostgreSQL" },
-  { name: "RAG Platform", scale: "Production", tech: "Bedrock + AWS" },
-  { name: "ETL Pipeline", scale: "Enterprise Data", tech: "SQL + Python" },
-  { name: "AI Video Pipeline", scale: "100% Automated", tech: "Gemini + Groq + Actions" }
+  {
+    name: "Multi-Tenant SaaS",
+    scale: "Enterprise Grade",
+    tech: "FastAPI + PostgreSQL"
+  },
+  {
+    name: "UnifyData Integration Platform",
+    scale: "Multi-Tenant",
+    tech: "Fastify + PostgreSQL + Redis"
+  },
+  {
+    name: "ETL Pipeline",
+    scale: "Enterprise Data",
+    tech: "SQL + Python"
+  },
+  {
+    name: "AI Video Pipeline",
+    scale: "100% Automated",
+    tech: "Gemini + Groq + Actions"
+  }
 ];
 
 export const statsMetrics = [
@@ -56,15 +71,15 @@ export const statsMetrics = [
     iconKey: "code"
   },
   {
-    label: "Peak Rating",
+    label: "Rating",
     value: "1658",
     suffix: "",
-    sub: "Competitive rating (Top 17%)",
+    sub: "Peak rating (Top 17%)",
     iconKey: "flame"
   },
   {
     label: "Projects Completed",
-    value: "15",
+    value: "10",
     suffix: "+",
     sub: "WebApps & System builds",
     iconKey: "award"
@@ -79,20 +94,41 @@ export const statsMetrics = [
 ];
 
 export const currentlyBuilding = [
-  "Multi-Tenant AI SaaS Platform",
-  "Amazon Bedrock Knowledge Base Integration",
-  "Distributed Document Ingestion Pipeline",
-  "AI-103 Certification Preparation"
+  "UnifyData Universal Integration Platform",
+  "Nova - Multi tenant AI SaaS Platform",
 ];
 
 export const technicalDepth = [
-  { title: "Multi-Tenant SaaS Platforms", desc: "Designing isolated client data schemas, tenant authorization policies, and automated client onboarding pipelines." },
-  { title: "Distributed Systems", desc: "Building scalable backend microservices running asynchronous jobs and inter-service coordination." },
-  { title: "ETL Pipelines", desc: "Optimizing relational data pipelines, cleaning logs, and processing structured/unstructured datasets with high reliability." },
-  { title: "AI Agents", desc: "Constructing stateful automation agents executing complex tool calls and reasoning over documents." },
-  { title: "RAG Systems", desc: "Integrating vector search indices with generative LLMs to extract contextual facts from private document vaults." },
-  { title: "Cloud Infrastructure", desc: "Scaling systems on AWS with focus on containerized pods, identity pools, and serverless compute." },
-  { title: "Backend APIs", desc: "Designing performant REST APIs with secure JWT token handshakes and robust role-based routing (RBAC)." }
+  {
+    title: "Multi-Tenant SaaS Platforms",
+    desc:
+      "Designing isolated client data schemas, tenant authorization policies, and automated client onboarding pipelines."
+  },
+  {
+    title: "Integration Architecture",
+    desc:
+      "Designing adapter-based integration systems that normalize heterogeneous databases, files, REST APIs, and SaaS platforms behind a common interface."
+  },
+  {
+    title: "Event-Driven Processing",
+    desc:
+      "Using Redis, BullMQ, and Server-Sent Events to execute long-running synchronization jobs asynchronously while streaming live progress to clients."
+  },
+  {
+    title: "AI Agents",
+    desc:
+      "Constructing stateful automation agents executing complex tool calls and reasoning over documents."
+  },
+  {
+    title: "RAG Systems",
+    desc:
+      "Integrating vector search indices with generative LLMs to extract contextual facts from private document vaults."
+  },
+  {
+    title: "Backend APIs",
+    desc:
+      "Designing performant REST APIs with secure JWT token handshakes and robust role-based routing (RBAC)."
+  }
 ];
 
 export const techStack = [
@@ -103,7 +139,7 @@ export const techStack = [
   },
   {
     category: "Backend",
-    techs: ["FastAPI", "Python", "REST APIs", "JWT Auth / RBAC"],
+    techs: ["FastAPI", "Python", "Node", "REST APIs", "JWT Auth (RBAC)", "Redis"],
     iconKey: "server"
   },
   {
@@ -113,13 +149,8 @@ export const techStack = [
   },
   {
     category: "Cloud",
-    techs: ["AWS (S3, RDS, Lambda)", "Azure", "Terraform", "GitHub Actions"],
+    techs: ["AWS (S3, RDS, Lambda)", "Azure", "GitHub Actions"],
     iconKey: "cloud"
-  },
-  {
-    category: "Container",
-    techs: ["Kubernetes", "Docker"],
-    iconKey: "box"
   },
   {
     category: "AI & LLM",
@@ -163,43 +194,115 @@ export const experienceTimeline = {
     highlights: [
       "Integrating advanced agentic workflows using Amazon Bedrock Knowledge Bases and RAG pipelines.",
       "Building distributed queue managers processing large enterprise PDF/Doc sets with zero queue bottlenecks.",
-      "Preparing cloud certification credentials (AI-103 / AWS Specialty) to validate technical design standards."
+      "Preparing cloud certification credentials (AI-103) to validate technical design standards."
     ],
-    tech: ["Agentic RAG", "AWS EKS", "Vector Databases", "Bedrock Agents", "Distributed Queues", "Terraform"]
+    tech: ["Agentic RAG", "Vector Databases", "Bedrock Agents", "Distributed Queues"]
   }
 };
 
+// export const featuredProject = {
+//   title: "Nova HR Assistant",
+//   subtitle: "Multi-Tenant SaaS + AI Platform",
+//   bullets: [
+//     "AWS Cognito User Pools & RBAC",
+//     "PostgreSQL dynamic schema isolation",
+//     "Amazon Bedrock GenAI integration",
+//     "Kubernetes (EKS) container deployments",
+//     "Optimized RAG data routing pipeline"
+//   ],
+//   stats: [
+//     { label: "Lines written", value: "3,000+ backend" },
+//     { label: "API Endpoints", value: "20+ REST APIs" },
+//     { label: "Security model", value: "RBAC Enabled" },
+//     { label: "Architecture", value: "Multi-Tenant" }
+//   ],
+//   github: "https://github.com/BinduSatya",
+//   liveDemo: "https://github.com/BinduSatya"
+// };
+
 export const featuredProject = {
-  title: "Nova HR Assistant",
-  subtitle: "Multi-Tenant SaaS + AI Platform",
+  title: "UnifyData",
+  subtitle: "Data Integration Platform",
+
   bullets: [
-    "AWS Cognito User Pools & RBAC",
-    "PostgreSQL dynamic schema isolation",
-    "Amazon Bedrock GenAI integration",
-    "Kubernetes (EKS) container deployments",
-    "Optimized RAG data routing pipeline"
+    "Integration architecture",
+    "Adapter Pattern for heterogeneous data sources",
+    "Canonical data model & dynamic field mapping",
+    "BullMQ + Redis asynchronous synchronization",
+    "Real-time progress using Server-Sent Events",
+    "Incremental sync, checkpoints & conflict resolution",
+    "Field-level lineage, audit logs & monitoring"
   ],
+
   stats: [
-    { label: "Lines written", value: "3,000+ backend" },
-    { label: "API Endpoints", value: "20+ REST APIs" },
-    { label: "Security model", value: "RBAC Enabled" },
-    { label: "Architecture", value: "Multi-Tenant" }
+    { label: "Data Sources", value: "4+ integration types" },
+    { label: "Architecture", value: "Multi-Tenant" },
+    { label: "Processing", value: "Async + Queue Based" },
+    { label: "Live Updates", value: "SSE + Redis Pub/Sub" }
   ],
-  github: "https://github.com/BinduSatya",
-  liveDemo: "https://github.com/BinduSatya"
+
+  github: "https://github.com/BinduSatya/Integration-Platform",
+  liveDemo: "https://unifydata-five.vercel.app/"
 };
 
 export const projects = [
+  {
+  title: "UnifyData - Universal Integration Platform",
+  description:
+    "A multi-tenant data integration platform that connects heterogeneous business data sources, maps them into a canonical data model, and asynchronously synchronizes unified records with real-time progress tracking.",
+  image:
+    "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+
+  techStack: [
+    "React",
+    "TypeScript",
+    "Node.js",
+    "Fastify",
+    "PostgreSQL",
+    "Redis",
+    "BullMQ",
+    "SSE",
+    "Docker",
+    "REST APIs"
+  ],
+
+  github: "https://github.com/BinduSatya/Integration-Platform",
+  liveDemo: "https://unifydata-five.vercel.app/",
+
+  overview:
+    "UnifyData is a universal integration platform designed to solve the problem of fragmented business data across multiple systems. It connects sources such as PostgreSQL, CSV/JSON files, REST APIs, HubSpot, and Notion, discovers their schemas, maps source fields into tenant-defined canonical entities, and asynchronously synchronizes the resulting records into a unified PostgreSQL store.",
+
+  problem:
+    "Organizations frequently store the same business entities such as customers, contacts, and projects across different databases, CRMs, files, and SaaS platforms. These systems expose different schemas and field names, making data synchronization, transformation, conflict resolution, and incremental updates difficult to maintain.",
+
+  architecture:
+    "React + TypeScript frontend communicates with a Fastify + Node.js backend through REST APIs and Server-Sent Events. The backend uses an adapter pattern to normalize different data sources behind a common interface. PostgreSQL stores tenant configuration, integrations, canonical models, mappings, sync jobs, records, lineage, conflicts, and audit data. Redis and BullMQ provide asynchronous job processing, retries, scheduling, progress tracking, and pub/sub events. A synchronization orchestrator fetches source records, transforms them according to field mappings, merges them into canonical records, records field lineage, updates incremental checkpoints, and publishes live progress to the UI.",
+
+  technologies:
+    "React, TypeScript, Node.js, Fastify, PostgreSQL, Redis, BullMQ, Server-Sent Events, Docker, REST APIs, HubSpot API, Notion API, Adapter Pattern, Canonical Data Model",
+
+  results:
+    "• Multi-tenant integration architecture\n" +
+    "• PostgreSQL, CSV/JSON, REST, HubSpot & Notion adapters\n" +
+    "• Canonical data model for heterogeneous sources\n" +
+    "• Asynchronous BullMQ synchronization workers\n" +
+    "• Redis-backed job progress and pub/sub\n" +
+    "• Real-time synchronization progress using SSE\n" +
+    "• Incremental synchronization using checkpoints\n" +
+    "• Configurable merge strategies and conflict tracking\n" +
+    "• Field-level data lineage and audit logs\n" +
+    "• Scheduled synchronization and post-sync webhooks"
+},
   {
     title: "Multi-Tenant AI HR Assistant",
     description: "Multi-tenant AI-powered HR assistant built using FastAPI, PostgreSQL, AWS Cognito, Amazon Bedrock, and Kubernetes.",
     image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     techStack: ["FastAPI", "PostgreSQL", "AWS Cognito", "Amazon Bedrock", "Kubernetes"],
     github: "https://github.com/BinduSatya",
-    liveDemo: "https://github.com/BinduSatya",
+    liveDemo: "https://nova.bizacuity.ai",
     overview: "A multi-tenant, AI-powered HR assistant designed to streamline enterprise HR workflows, question answering, and document search.",
     problem: "Developing an enterprise-grade HR platform that enforces strict tenant isolation, role-based access control, and real-time document processing at scale.",
-    architecture: "FastAPI REST API deployed on AWS EKS (Kubernetes) using PostgreSQL schema isolation, Cognito user pools for RBAC, and Bedrock LLM models for search.",
+    architecture: "FastAPI REST API deployed on AWS EKS (Kubernetes) using PostgreSQL schema level tenant isolation, Cognito user pools for RBAC, and Bedrock LLM models for search.",
     technologies: "FastAPI, PostgreSQL, AWS Cognito, Amazon Bedrock, Kubernetes, PGVector, RAG.",
     results: "• Multi-tenant architecture\n• RBAC authorization\n• RAG document retrieval\n• AWS deployment\n• Real-time document ingestion"
   },
@@ -221,8 +324,6 @@ export const projects = [
     description: "An automated reimbursement platform parsing receipt images/PDFs using computer vision and OCR, managing secure storage, and routing approvals.",
     image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     techStack: ["FastAPI", "React", "Tesseract OCR", "AWS S3"],
-    github: "https://github.com/BinduSatya",
-    liveDemo: "https://github.com/BinduSatya",
     overview: "Built an AI-powered OCR and CV expense management system which won Runner-up at the BizAcuity Hackathon.",
     problem: "Manual claim approvals and manual data entry are slow and error-prone.",
     architecture: "Full-stack RESTful dashboard leveraging React frontend and FastAPI backend with AWS S3 pre-signed URL storage. Receipts are processed through a pipeline using Tesseract and InsightFace to extract coordinates and text data.",
@@ -230,17 +331,17 @@ export const projects = [
     results: "Reduced claim processing times from 15 minutes to under 1 minute."
   },
   {
-    title: "Developer Portfolio Website",
-    description: "A modern, highly interactive, and responsive developer portfolio featuring fluid animations and a code-editor workspace presentation.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    techStack: ["React", "Framer Motion", "Vite", "CSS Grid"],
-    github: "https://github.com/BinduSatya/portfolio-page",
-    liveDemo: "https://github.com/BinduSatya/portfolio-page",
-    overview: "Premium developer portfolio showcasing active projects, skill matrix, and professional experience in an IDE-like interface.",
-    problem: "Standard static resume portfolios fail to engage tech recruiters or show off frontend design capability.",
-    architecture: "Vite React application leveraging Framer Motion for custom animations, Tailwind-like custom styling, Lucide icons, and interactive mock IDE workspace.",
-    technologies: "React, Framer Motion, Vanilla CSS, Vite, HTML5.",
-    results: "Creates a striking first impression for recruiters with a responsive, interactive, and modern layout."
+    title: "ZeroTouch Reimbursement System",
+    description: "It is a personalized full-stack social platform that enables users to chat, video call, store and share memories, and interact with friends. ",
+    image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    github: "https://github.com/BinduSatya/GOPURAM",
+    liveDemo: "https://gopuram.vercel.app/",
+    techStack: ["Express", "React", "MongoDB", "Socket.io", "Cloudinary", "VideoSDK"],
+    overview: "Gopuram is a personalized full-stack social platform that enables users to chat, video call, store and share memories, and interact with friends.",
+    problem: "Single Place for community realtime chat, video calls, and memories (media) sharing",
+    architecture: "Built with React (frontend) and Node.js/Express (backend), it uses MongoDB for data storage, Socket.io for real-time communication, and integrates with Cloudinary and VideoSDK for media and video calling features.",
+    technologies: "Express, React, MongoDB, Socket.io, Cloudinary, VideoSDK",
+    results: "It enables instant message delivery, secure, scalable video chat and notifications."
   }
 ];
 
@@ -259,9 +360,9 @@ export const achievements = [
 
 export const certifications = [
   {
-    title: "AWS Certified Developer – Associate",
-    provider: "Amazon Web Services (AWS)",
-    year: "In Progress"
+    title: "Bachelor of Technology, Mechanical",
+    provider: "NIT Warangal",
+    year: "Completed"
   },
   {
     title: "Microsoft Certified: Azure Fundamentals",

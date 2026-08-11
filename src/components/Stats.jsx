@@ -150,7 +150,6 @@ const Stats = () => {
           </div>
           
           <div className="flex justify-between items-center text-xs code-text text-[var(--color-text-muted)] mt-2">
-            <span>Learn more about my open source initiatives.</span>
             <div className="flex items-center gap-1.5">
               <span>Less</span>
               <span className="w-[10px] h-[10px] rounded-[1.5px] bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.02)]" />

@@ -15,7 +15,7 @@ const RecruiterShortcut = ({ isOpen, onClose }) => {
             animate={{ opacity: 0.6 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/80 backdrop-blur-sm cursor-none"
+            className="absolute inset-0 bg-black/80 backdrop-blur-sm  "
           />
 
           {/* Slide-over Panel */}
@@ -29,7 +29,7 @@ const RecruiterShortcut = ({ isOpen, onClose }) => {
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="absolute top-6 right-6 text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors cursor-none p-1.5 rounded-lg bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.05)]"
+              className="absolute top-6 right-6 text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors   p-1.5 rounded-lg bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.05)]"
             >
               <X size={20} />
             </button>
@@ -63,7 +63,7 @@ const RecruiterShortcut = ({ isOpen, onClose }) => {
                     Education
                   </span>
                   <span className="text-sm font-semibold text-[var(--color-text-primary)]">
-                    NIT Warangal
+                    Bachelor of Technology, NITW
                   </span>
                 </div>
                 <div className="col-span-2 pt-2 border-t border-[rgba(255,255,255,0.03)]">
@@ -71,7 +71,7 @@ const RecruiterShortcut = ({ isOpen, onClose }) => {
                     Core Stack
                   </span>
                   <span className="text-xs code-text font-semibold text-[var(--color-primary)]">
-                    Python / FastAPI / PostgreSQL / AWS
+                    C++ / Node.JS / FastAPI / PostgreSQL / AWS
                   </span>
                 </div>
               </div>
@@ -97,7 +97,7 @@ const RecruiterShortcut = ({ isOpen, onClose }) => {
               <a
                 href="/resume.pdf"
                 download="Bindu_Satya_Amarnadh_Resume.pdf"
-                className="btn-primary w-full py-4 flex items-center justify-center gap-3 text-base font-semibold shadow-[0_0_30px_rgba(0,255,156,0.15)] cursor-none"
+                className="btn-primary w-full py-4 flex items-center justify-center gap-3 text-base font-semibold shadow-[0_0_30px_rgba(0,255,156,0.15)]  "
               >
                 <Download size={18} />
                 Download Resume (PDF)
@@ -106,7 +106,7 @@ const RecruiterShortcut = ({ isOpen, onClose }) => {
               <div className="grid grid-cols-3 gap-2.5">
                 <a
                   href={`mailto:${personalInfo.email}`}
-                  className="btn-secondary py-3 flex items-center justify-center gap-2 text-xs code-text cursor-none"
+                  className="btn-secondary py-3 flex items-center justify-center gap-2 text-xs code-text  "
                 >
                   <Mail size={14} />
                   <span>Email</span>
@@ -115,7 +115,7 @@ const RecruiterShortcut = ({ isOpen, onClose }) => {
                   href={personalInfo.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-secondary py-3 flex items-center justify-center gap-2 text-xs code-text cursor-none"
+                  className="btn-secondary py-3 flex items-center justify-center gap-2 text-xs code-text  "
                 >
                   <LinkedinIcon size={14} />
                   <span>LinkedIn</span>
@@ -124,7 +124,7 @@ const RecruiterShortcut = ({ isOpen, onClose }) => {
                   href={personalInfo.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-secondary py-3 flex items-center justify-center gap-2 text-xs code-text cursor-none"
+                  className="btn-secondary py-3 flex items-center justify-center gap-2 text-xs code-text  "
                 >
                   <GithubIcon size={14} />
                   <span>GitHub</span>

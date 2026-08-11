@@ -38,7 +38,7 @@ const About = () => {
         >
           <a 
             href="#experience" 
-            className="project-card p-6 flex flex-col items-center justify-center text-center group cursor-none"
+            className="project-card p-6 flex flex-col items-center justify-center text-center group"
           >
             <span className="text-4xl font-heading font-bold text-[var(--color-text-primary)] mb-2 group-hover:text-[var(--color-primary)] transition-colors">
               {about.yearsExperience}
@@ -50,7 +50,7 @@ const About = () => {
           
           <a 
             href="#projects" 
-            className="project-card p-6 flex flex-col items-center justify-center text-center group cursor-none"
+            className="project-card p-6 flex flex-col items-center justify-center text-center group  "
           >
             <span className="text-4xl font-heading font-bold text-[var(--color-text-primary)] mb-2 group-hover:text-[var(--color-secondary)] transition-colors">
               {about.projectsCompleted}
@@ -62,7 +62,7 @@ const About = () => {
           
           <a 
             href="#skills" 
-            className="project-card p-6 flex flex-col items-center justify-center text-center col-span-2 group cursor-none"
+            className="project-card p-6 flex flex-col items-center justify-center text-center col-span-2 group  "
           >
             <span className="text-4xl font-heading font-bold text-[var(--color-text-primary)] mb-2 group-hover:text-[var(--color-accent)] transition-colors">
               {about.technologiesUsed}
@@ -82,7 +82,7 @@ const About = () => {
           className="col-span-1 md:col-span-2 project-card p-6 md:p-8 border border-[var(--color-primary)]/30 hover:border-[var(--color-primary)] bg-[var(--color-bg-card)] mt-4"
         >
           <div className="flex items-center justify-between mb-4 border-b border-[rgba(255,255,255,0.05)] pb-3">
-            <span className="code-text text-sm text-[var(--color-primary)] font-bold">// SYSTEM_OPERATOR_LOGS.log</span>
+            <span className="code-text text-sm text-[var(--color-primary)] font-bold">// KNOWLEDGE.log</span>
             <span className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] code-text">
               <span className="w-2 h-2 rounded-full bg-[var(--color-success)] animate-pulse"></span>
               LIVE ACCESS GRANTED
@@ -100,7 +100,7 @@ const About = () => {
               <span className="text-[var(--color-accent)]">&gt;</span> <span className="font-bold text-[var(--color-text-primary)]">ETL Architecture:</span> Built and optimized enterprise data pipelines handling large-scale structured datasets.
             </p>
             <p className="text-[var(--color-text-secondary)]">
-              <span className="text-[var(--color-accent)]">&gt;</span> <span className="font-bold text-[var(--color-text-primary)]">Cloud Engineering:</span> Experienced with AWS services including RDS, S3, Lambda, DynamoDB, and Kubernetes deployments.
+              <span className="text-[var(--color-accent)]">&gt;</span> <span className="font-bold text-[var(--color-text-primary)]">Cloud:</span> Experienced with AWS services including RDS, S3, Lambda, DynamoDB, and Kubernetes deployments.
             </p>
           </div>
         </motion.div>

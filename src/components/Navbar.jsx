@@ -67,7 +67,7 @@ const Navbar = ({ onRecruiterClick }) => {
           onClick={onRecruiterClick}
           whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(0, 255, 156, 0.4)" }}
           whileTap={{ scale: 0.95 }}
-          className="flex items-center gap-2 bg-[var(--color-bg-card)]/90 backdrop-blur-md border border-[var(--color-primary)]/40 hover:border-[var(--color-primary)] px-4 py-2.5 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.5)] cursor-none text-xs font-heading font-bold text-[var(--color-primary)] code-text uppercase tracking-wider transition-all"
+          className="flex items-center gap-2 bg-[var(--color-bg-card)]/90 backdrop-blur-md border border-[var(--color-primary)]/40 hover:border-[var(--color-primary)] px-4 py-2.5 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.5)]   text-xs font-heading font-bold text-[var(--color-primary)] code-text uppercase tracking-wider transition-all"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] animate-pulse shadow-[0_0_8px_rgba(0,255,156,0.8)]" />
           <span>For Recruiters ⚡</span>
@@ -85,7 +85,7 @@ const Navbar = ({ onRecruiterClick }) => {
             animate={{ opacity: 1, x: 0, y: 0 }}
             exit={{ opacity: 0, x: -30, y: -10 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="fixed top-6 left-6 z-50 flex items-center gap-3 bg-[var(--color-bg-card)]/80 backdrop-blur-md border border-[rgba(255,255,255,0.05)] px-4 py-2 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.4)] cursor-none"
+            className="fixed top-6 left-6 z-50 flex items-center gap-3 bg-[var(--color-bg-card)]/80 backdrop-blur-md border border-[rgba(255,255,255,0.05)] px-4 py-2 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.4)]  "
           >
             {/* Morphing Avatar Target */}
             <motion.img 
@@ -122,7 +122,7 @@ const Navbar = ({ onRecruiterClick }) => {
               <a
                 key={link.name}
                 href={link.href}
-                className="relative py-1.5 px-3 flex flex-col items-center justify-center cursor-none group transition-all"
+                className="relative py-1.5 px-3 flex flex-col items-center justify-center   group transition-all"
               >
                 <span className={`code-text text-xs font-semibold uppercase tracking-wider relative z-10 transition-colors duration-300 ${
                   isActive ? 'text-[var(--color-primary)] font-bold' : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
@@ -152,7 +152,7 @@ const Navbar = ({ onRecruiterClick }) => {
             <a 
               key={link.name} 
               href={link.href}
-              className="group flex items-center justify-end gap-3 cursor-none"
+              className="group flex items-center justify-end gap-3  "
             >
               <span className={`text-[10px] code-text opacity-0 group-hover:opacity-100 transition-opacity uppercase font-bold tracking-wider ${
                 isActive ? 'text-[var(--color-primary)]' : 'text-[var(--color-text-muted)]'

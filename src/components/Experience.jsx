@@ -24,7 +24,7 @@ const Experience = () => {
               <button
                 key={year}
                 onClick={() => setActiveYear(year)}
-                className={`py-3 px-5 md:py-4 rounded-xl text-left code-text text-sm transition-all flex items-center justify-between cursor-none flex-shrink-0 ${
+                className={`py-3 px-5 md:py-4 rounded-xl text-left code-text text-sm transition-all flex items-center justify-between   flex-shrink-0 ${
                   isActive 
                     ? 'bg-[var(--color-primary)]/10 text-[var(--color-primary)] border border-[var(--color-primary)]/20 font-bold shadow-[0_0_20px_rgba(0,255,156,0.05)]' 
                     : 'text-[var(--color-text-secondary)] hover:bg-[rgba(255,255,255,0.02)]'

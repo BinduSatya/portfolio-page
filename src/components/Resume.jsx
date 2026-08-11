@@ -45,7 +45,7 @@ const Resume = () => {
             <a
               href="/resume.pdf"
               download="Bindu_Satya_Amarnadh_Resume.pdf"
-              className="btn-primary px-8 py-5 flex items-center gap-3 text-base font-semibold shadow-[0_0_30px_rgba(0,255,156,0.2)] hover:shadow-[0_0_40px_rgba(0,255,156,0.4)] transition-all cursor-none"
+              className="btn-primary px-8 py-5 flex items-center gap-3 text-base font-semibold shadow-[0_0_30px_rgba(0,255,156,0.2)] hover:shadow-[0_0_40px_rgba(0,255,156,0.4)] transition-all  "
             >
               <Download size={20} />
               Download Resume (PDF)

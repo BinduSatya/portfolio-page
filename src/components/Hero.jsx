@@ -37,7 +37,7 @@ const Hero = () => {
             layoutId="avatar"
             src={personalInfo.photo} 
             alt={personalInfo.name} 
-            className="profile-img grayscale hover:grayscale-0 transition-all duration-500"
+            className="profile-img grayscale-0 hover:grayscale-50 transition-all duration-500"
           />
         </motion.div>
 
@@ -62,7 +62,7 @@ const Hero = () => {
               2500,
               "Backend Engineer • AI Systems • Cloud Architecture",
               2500,
-              "Building Scalable Backend & AI Systems",
+              "Data Integration",
               2500
             ]}
             wrapper="span"

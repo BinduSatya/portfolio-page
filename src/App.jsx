@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import Cursor from './components/Cursor';
+// import Cursor from './components/Cursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -23,9 +23,15 @@ function App() {
     restDelta: 0.001
   });
 
+  useEffect(() => {
+    window.history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+  }, []);
+
+
   return (
     <>
-      <Cursor />
+      {/* <Cursor /> */}
       {/* Scroll Progress Bar at the top of the viewport */}
       <motion.div 
         className="fixed top-0 left-0 right-0 h-[3px] bg-[var(--color-primary)] z-[9999] origin-left shadow-[0_0_10px_rgba(0,255,156,0.5)]" 

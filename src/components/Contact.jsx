@@ -140,7 +140,7 @@ const Contact = () => {
           className="lg:col-span-2 space-y-8"
         >
           <div className="space-y-6">
-            <a href={`mailto:${personalInfo.email}`} className="flex items-center gap-4 group cursor-none">
+            <a href={`mailto:${personalInfo.email}`} className="flex items-center gap-4 group  ">
               <div className="w-12 h-12 rounded-lg bg-[rgba(255,255,255,0.05)] flex items-center justify-center text-[var(--color-text-secondary)] group-hover:text-[var(--color-primary)] transition-colors">
                 <Mail size={20} />
               </div>
@@ -150,7 +150,7 @@ const Contact = () => {
               </div>
             </a>
             
-            <a href={personalInfo.github} target="_blank" rel="noreferrer" className="flex items-center gap-4 group cursor-none">
+            <a href={personalInfo.github} target="_blank" rel="noreferrer" className="flex items-center gap-4 group  ">
               <div className="w-12 h-12 rounded-lg bg-[rgba(255,255,255,0.05)] flex items-center justify-center text-[var(--color-text-secondary)] group-hover:text-[var(--color-primary)] transition-colors">
                 <GithubIcon size={20} />
               </div>
@@ -160,7 +160,7 @@ const Contact = () => {
               </div>
             </a>
             
-            <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-4 group cursor-none">
+            <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-4 group  ">
               <div className="w-12 h-12 rounded-lg bg-[rgba(255,255,255,0.05)] flex items-center justify-center text-[var(--color-text-secondary)] group-hover:text-[var(--color-primary)] transition-colors">
                 <LinkedinIcon size={20} />
               </div>
@@ -207,7 +207,7 @@ const Contact = () => {
                   setStep(1);
                   setCurrentInput(formData.name);
                 }}
-                className="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] text-left cursor-none block group w-full font-mono text-sm"
+                className="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] text-left   block group w-full font-mono text-sm"
               >
                 &gt; Name: <span className="text-[var(--color-primary)] font-semibold">{formData.name}</span>
                 <span className="text-[10px] text-[var(--color-text-muted)] opacity-0 group-hover:opacity-100 ml-3 transition-opacity">
@@ -222,7 +222,7 @@ const Contact = () => {
                   setStep(2);
                   setCurrentInput(formData.email);
                 }}
-                className="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] text-left cursor-none block group w-full font-mono text-sm mt-1"
+                className="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] text-left   block group w-full font-mono text-sm mt-1"
               >
                 &gt; Email: <span className="text-[var(--color-primary)] font-semibold">{formData.email}</span>
                 <span className="text-[10px] text-[var(--color-text-muted)] opacity-0 group-hover:opacity-100 ml-3 transition-opacity">
@@ -253,11 +253,11 @@ const Contact = () => {
                       onChange={(e) => setCurrentInput(e.target.value)}
                       onKeyDown={handleKeyDown}
                       placeholder="Enter name..."
-                      className="flex-grow bg-transparent border-none outline-none text-[var(--color-text-primary)] focus:ring-0 placeholder:text-[var(--color-text-muted)] cursor-none"
+                      className="flex-grow bg-transparent border-none outline-none text-[var(--color-text-primary)] focus:ring-0 placeholder:text-[var(--color-text-muted)]  "
                     />
                     <button 
                       onClick={handleNext} 
-                      className="text-[var(--color-primary)] hover:scale-110 transition-transform cursor-none p-1"
+                      className="text-[var(--color-primary)] hover:scale-110 transition-transform   p-1"
                     >
                       <CornerDownLeft size={16} />
                     </button>
@@ -285,11 +285,11 @@ const Contact = () => {
                       onChange={(e) => setCurrentInput(e.target.value)}
                       onKeyDown={handleKeyDown}
                       placeholder="name@company.com"
-                      className="flex-grow bg-transparent border-none outline-none text-[var(--color-text-primary)] focus:ring-0 placeholder:text-[var(--color-text-muted)] cursor-none"
+                      className="flex-grow bg-transparent border-none outline-none text-[var(--color-text-primary)] focus:ring-0 placeholder:text-[var(--color-text-muted)]  "
                     />
                     <button 
                       onClick={handleNext} 
-                      className="text-[var(--color-primary)] hover:scale-110 transition-transform cursor-none p-1"
+                      className="text-[var(--color-primary)] hover:scale-110 transition-transform   p-1"
                     >
                       <CornerDownLeft size={16} />
                     </button>
@@ -317,11 +317,11 @@ const Contact = () => {
                       onChange={(e) => setCurrentInput(e.target.value)}
                       onKeyDown={handleKeyDown}
                       placeholder="Let's build a new AI data integration..."
-                      className="flex-grow bg-transparent border-none outline-none text-[var(--color-text-primary)] focus:ring-0 placeholder:text-[var(--color-text-muted)] cursor-none"
+                      className="flex-grow bg-transparent border-none outline-none text-[var(--color-text-primary)] focus:ring-0 placeholder:text-[var(--color-text-muted)]  "
                     />
                     <button 
                       onClick={handleNext} 
-                      className="text-[var(--color-primary)] hover:scale-110 transition-transform cursor-none p-1"
+                      className="text-[var(--color-primary)] hover:scale-110 transition-transform   p-1"
                     >
                       <CornerDownLeft size={16} />
                     </button>
@@ -349,7 +349,7 @@ const Contact = () => {
                   {(status.success || status.error) && (
                     <button 
                       onClick={resetForm}
-                      className="btn-secondary px-5 py-2 text-xs code-text cursor-none flex items-center gap-2"
+                      className="btn-secondary px-5 py-2 text-xs code-text   flex items-center gap-2"
                     >
                       <RefreshCw size={12} />
                       <span>Reset connection.sh</span>
