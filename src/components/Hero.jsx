@@ -21,24 +21,67 @@ const Hero = () => {
   const avatarScale = Math.max(0.7, 1 - scrollY / 600);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-      <div className="bg-radial-hero"></div>
-      
-      <div className="max-w-7xl mx-auto px-6 md:px-12 w-full flex flex-col items-center text-center z-10">
-        
+    <section className="relative min-h-screen flex items-center justify-center pt-20 pb-10 overflow-hidden">
+      <div className="bg-radial-hero" />
+
+      <div className="hero-scene max-w-7xl mx-auto px-6 md:px-12 w-full flex flex-col items-center text-center z-10">
+        <div className="hero-orbit hero-orbit-1" />
+        <div className="hero-orbit hero-orbit-2" />
+
         <motion.div
           style={{ opacity: avatarOpacity, scale: avatarScale }}
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="mb-8 profile-img-container"
+          className="hero-visual mb-8"
         >
-          <motion.img 
-            layoutId="avatar"
-            src={personalInfo.photo} 
-            alt={personalInfo.name} 
-            className="profile-img grayscale-0 hover:grayscale-50 transition-all duration-500"
-          />
+          <div className="relative">
+            <motion.div
+              animate={{ rotate: [0, 4, -4, 0], y: [0, -8, 0] }}
+              transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+              className="profile-img-container"
+            >
+              <motion.img
+                layoutId="avatar"
+                src={personalInfo.photo}
+                alt={personalInfo.name}
+                className="profile-img grayscale-0 hover:grayscale-50 transition-all duration-500"
+              />
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="hero-social-stack absolute -right-7 top-6 z-10 flex flex-col gap-3"
+            >
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noreferrer"
+                className="social-float-button text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]"
+                aria-label="GitHub"
+              >
+                <GithubIcon size={18} />
+              </a>
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="social-float-button text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]"
+                aria-label="LinkedIn"
+              >
+                <LinkedinIcon size={18} />
+              </a>
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="social-float-button text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]"
+                aria-label="Email"
+              >
+                <Mail size={18} />
+              </a>
+            </motion.div>
+          </div>
         </motion.div>
 
         <motion.h1
@@ -58,12 +101,12 @@ const Hero = () => {
         >
           <TypeAnimation
             sequence={[
-              "Designing Multi-Tenant SaaS Platforms & AI Infrastructure",
+              'Designing Multi-Tenant SaaS Platforms & AI Infrastructure',
               2500,
-              "Backend Engineer • AI Systems • Cloud Architecture",
+              'Backend Engineer • AI Systems • Cloud Architecture',
               2500,
-              "Data Integration",
-              2500
+              'Data Integration',
+              2500,
             ]}
             wrapper="span"
             speed={80}
@@ -77,7 +120,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="body-text max-w-2xl mx-auto mb-8"
+          className="body-text max-w-3xl mx-auto mb-8"
         >
           {personalInfo.subtitle}
         </motion.p>
@@ -150,22 +193,6 @@ const Hero = () => {
           </a>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="flex items-center gap-6"
-        >
-          <a href={personalInfo.github} target="_blank" rel="noreferrer" className="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:scale-125 hover:rotate-[5deg] transition-all">
-            <GithubIcon size={24} />
-          </a>
-          <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:scale-125 hover:rotate-[5deg] transition-all">
-            <LinkedinIcon size={24} />
-          </a>
-          <a href={`mailto:${personalInfo.email}`} className="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:scale-125 hover:rotate-[5deg] transition-all">
-            <Mail size={24} />
-          </a>
-        </motion.div>
       </div>
     </section>
   );

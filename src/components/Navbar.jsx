@@ -61,70 +61,77 @@ const Navbar = ({ onRecruiterClick }) => {
 
   return (
     <>
-      {/* Top-Right Recruiter Shortcut Button */}
-      <div className="fixed top-6 right-6 z-50">
-        <motion.button
-          onClick={onRecruiterClick}
-          whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(0, 255, 156, 0.4)" }}
-          whileTap={{ scale: 0.95 }}
-          className="flex items-center gap-2 bg-[var(--color-bg-card)]/90 backdrop-blur-md border border-[var(--color-primary)]/40 hover:border-[var(--color-primary)] px-4 py-2.5 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.5)]   text-xs font-heading font-bold text-[var(--color-primary)] code-text uppercase tracking-wider transition-all"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] animate-pulse shadow-[0_0_8px_rgba(0,255,156,0.8)]" />
-          <span>For Recruiters ⚡</span>
-        </motion.button>
-      </div>
+      <motion.div
+        animate={{
+          y: isScrolled ? 0 : -2,
+          opacity: isScrolled ? 1 : 0.96,
+          scale: isScrolled ? 1 : 0.99,
+        }}
+        transition={{ duration: 0.35, ease: 'easeOut' }}
+        className="fixed inset-x-0 top-0 z-40 px-4 pt-5 md:px-8"
+      >
+        <div className="mx-auto max-w-6xl flex items-center justify-between gap-4">
+          <AnimatePresence>
+            {isScrolled && (
+              <motion.button
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.98 }}
+                initial={{ opacity: 0, x: -18, y: -12 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                exit={{ opacity: 0, x: -18, y: -12 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                className="glass-panel sticky-pill flex items-center gap-3 px-4 py-2.5 rounded-full"
+              >
+                <motion.img
+                  layoutId="avatar"
+                  src={personalInfo.photo}
+                  alt={personalInfo.name}
+                  className="w-8 h-8 rounded-full border border-[var(--color-primary)] object-cover shadow-[0_0_12px_rgba(78,242,255,0.35)]"
+                />
+                <span className="text-sm font-heading font-bold text-[var(--color-text-primary)] whitespace-nowrap code-text">
+                  BSAmarnadh
+                </span>
+              </motion.button>
+            )}
+          </AnimatePresence>
 
-      {/* Top-Left Floating Profile Pill (appears on scroll) */}
-      <AnimatePresence>
-        {isScrolled && (
           <motion.button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            whileHover={{ scale: 1.05, borderColor: "rgba(0, 255, 156, 0.3)" }}
-            whileTap={{ scale: 0.95 }}
-            initial={{ opacity: 0, x: -30, y: -10 }}
-            animate={{ opacity: 1, x: 0, y: 0 }}
-            exit={{ opacity: 0, x: -30, y: -10 }}
-            transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="fixed top-6 left-6 z-50 flex items-center gap-3 bg-[var(--color-bg-card)]/80 backdrop-blur-md border border-[rgba(255,255,255,0.05)] px-4 py-2 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.4)]  "
+            onClick={onRecruiterClick}
+            whileHover={{ scale: 1.03, y: -1 }}
+            whileTap={{ scale: 0.97 }}
+            className="glass-panel ml-auto flex items-center gap-2 rounded-full border border-[var(--color-primary)]/40 px-3 py-2 text-[10px] sm:px-4 sm:py-2.5 sm:text-xs font-heading font-bold text-[var(--color-primary)] code-text uppercase tracking-[0.18em] sm:tracking-[0.22em] transition-all"
           >
-            {/* Morphing Avatar Target */}
-            <motion.img 
-              layoutId="avatar"
-              src={personalInfo.photo} 
-              alt={personalInfo.name} 
-              className="w-8 h-8 rounded-full border border-[var(--color-primary)] object-cover shadow-[0_0_10px_rgba(0,255,156,0.3)]"
-            />
-            <span className="text-sm font-heading font-bold text-[var(--color-text-primary)] whitespace-nowrap code-text">
-              BSAmarnadh
-            </span>
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] animate-pulse shadow-[0_0_10px_rgba(78,242,255,0.9)]" />
+            <span className="whitespace-nowrap">For Recruiters ⚡</span>
           </motion.button>
-        )}
-      </AnimatePresence>
+        </div>
+      </motion.div>
 
       {/* Floating Bottom Navigation Dock */}
       <motion.div
         initial={{ y: 100, x: "-50%", opacity: 0 }}
         animate={{ 
-          y: isAtBottom ? 40 : 0, // Lower it slightly when at bottom to clear space, but keep visible
+          y: isAtBottom ? 28 : 0,
           x: "-50%",
           opacity: 1
         }}
         transition={{ type: "spring", stiffness: 200, damping: 20 }}
-        className="fixed bottom-6 left-1/2 z-50 w-[90%] max-w-lg bg-[var(--color-bg-card)]/90 backdrop-blur-md border border-[rgba(255,255,255,0.08)] px-4 py-3 rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex items-center justify-between gap-2"
+        className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-1rem)] max-w-md md:max-w-lg bg-[var(--color-bg-card)]/90 backdrop-blur-md border border-[rgba(255,255,255,0.08)] px-2 py-2.5 md:px-4 md:py-3 rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex items-center justify-between gap-2"
         style={{
           boxShadow: "0 0 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05)"
         }}
       >
-        <div className="flex items-center justify-around w-full">
+        <div className="flex items-center justify-around w-full gap-1 md:gap-2">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.slice(1);
             return (
               <a
                 key={link.name}
                 href={link.href}
-                className="relative py-1.5 px-3 flex flex-col items-center justify-center   group transition-all"
+                className="relative py-1.5 px-2 md:px-3 flex flex-col items-center justify-center group transition-all"
               >
-                <span className={`code-text text-xs font-semibold uppercase tracking-wider relative z-10 transition-colors duration-300 ${
+                <span className={`code-text text-[10px] md:text-xs font-semibold uppercase tracking-wider relative z-10 transition-colors duration-300 ${
                   isActive ? 'text-[var(--color-primary)] font-bold' : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
                 }`}>
                   {link.name}

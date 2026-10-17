@@ -173,7 +173,7 @@ const Stats = () => {
           {statsMetrics.map((metric, idx) => (
             <div 
               key={idx}
-              className="project-card p-4 flex items-center justify-between border border-[rgba(255,255,255,0.04)] bg-[var(--color-bg-card)]/30 hover:bg-[var(--color-bg-card)] transition-all group"
+              className="project-card stacked-card metric-card p-4 flex items-center justify-between border border-[rgba(255,255,255,0.04)] bg-[var(--color-bg-card)]/30 hover:bg-[var(--color-bg-card)] transition-all group"
             >
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-lg bg-[rgba(255,255,255,0.03)] flex items-center justify-center border border-[rgba(255,255,255,0.05)] group-hover:border-[var(--color-primary)]/20 transition-all">
@@ -214,7 +214,7 @@ const Stats = () => {
           {currentlyBuilding.map((item, idx) => (
             <div 
               key={idx} 
-              className="bg-[rgba(255,255,255,0.01)] border border-[rgba(255,255,255,0.03)] rounded-xl p-4 flex items-start gap-3 hover:border-[var(--color-secondary)]/20 transition-all group"
+              className="stacked-card bg-[rgba(255,255,255,0.01)] border border-[rgba(255,255,255,0.03)] rounded-xl p-4 flex items-start gap-3 hover:border-[var(--color-secondary)]/20 transition-all group"
             >
               <span className="text-[var(--color-secondary)] font-bold group-hover:translate-x-1 transition-transform">→</span>
               <span className="text-xs font-mono text-[var(--color-text-secondary)] leading-relaxed">{item}</span>
