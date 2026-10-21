@@ -3,7 +3,7 @@ import React from 'react';
 export const personalInfo = {
   name: "Bindu Satya Amarnadh Bellamkonda",
   title: "Software Engineer",
-  subtitle: "Software Engineer building scalable backend systems, multi-tenant SaaS platforms, and AI-powered applications on AWS. Experienced in PostgreSQL, FastAPI, distributed systems, and cloud-native architectures.",
+  subtitle: "Software Engineer building scalable backend systems, multi-tenant SaaS platforms, and AI-powered applications on AWS. Experienced in PostgreSQL, FastAPI, distributed systems, cloud architecture, and AI-powered product engineering.",
   roles: [
     "Backend Engineer",
     "AI Engineer",
@@ -19,7 +19,7 @@ export const personalInfo = {
 };
 
 export const about = {
-  summary: "Software Engineer currently building enterprise SaaS products at BizAcuity Solutions. I specialize in backend engineering, multi-tenant architectures, PostgreSQL optimization, distributed systems, and AI-powered applications. My work focuses on designing scalable cloud-native systems that support secure tenant isolation, asynchronous processing, and large-scale document intelligence workflows. Previously worked as a Data Engineer Intern at Axis Bank, where I developed reusable ETL components and optimized enterprise data pipelines.",
+  summary: "Software Engineer currently building enterprise SaaS products at BizAcuity Solutions. I specialize in backend engineering, multi-tenant architectures, PostgreSQL optimization, distributed systems, and AI-powered applications. I am also AWS Certified Solutions Architect – Associate, with a strong focus on designing secure, scalable cloud-native systems that support tenant isolation, asynchronous processing, and large-scale document intelligence workflows. Previously worked as a Data Engineer Intern at Axis Bank, where I developed reusable ETL components and optimized enterprise data pipelines.",
   yearsExperience: "1+",
   projectsCompleted: "10+",
   technologiesUsed: "25+"
@@ -149,7 +149,7 @@ export const techStack = [
   },
   {
     category: "Cloud",
-    techs: ["AWS (S3, RDS, Lambda)", "Azure", "GitHub Actions"],
+    techs: ["AWS (S3, RDS, Lambda, EC2, IAM)", "AWS Solutions Architect – Associate", "GitHub Actions"],
     iconKey: "cloud"
   },
   {
@@ -194,9 +194,9 @@ export const experienceTimeline = {
     highlights: [
       "Integrating advanced agentic workflows using Amazon Bedrock Knowledge Bases and RAG pipelines.",
       "Building distributed queue managers processing large enterprise PDF/Doc sets with zero queue bottlenecks.",
-      "Preparing cloud certification credentials (AI-103) to validate technical design standards."
+      "AWS Certified Solutions Architect – Associate, applying cloud architecture best practices to secure, scalable production systems."
     ],
-    tech: ["Agentic RAG", "Vector Databases", "Bedrock Agents", "Distributed Queues"]
+    tech: ["Agentic RAG", "Vector Databases", "Bedrock Agents", "Distributed Queues", "AWS Architecture"]
   }
 };
 
@@ -365,8 +365,8 @@ export const certifications = [
     year: "Completed"
   },
   {
-    title: "Microsoft Certified: Azure Fundamentals",
-    provider: "Microsoft",
-    year: "In Progress"
+    title: "AWS Certified Solutions Architect – Associate",
+    provider: "Amazon Web Services",
+    year: "Completed"
   }
 ];

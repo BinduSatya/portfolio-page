@@ -25,7 +25,7 @@ const Resume = () => {
               Seeking Backend Software Engineering Opportunities
             </h3>
             <p className="body-text text-base leading-relaxed">
-              As a dedicated <strong>Backend Engineer</strong> and <strong>Software Engineer</strong>, my primary focus is <strong>SaaS Platform Development</strong>, architecting <strong>Distributed Systems</strong>, and building robust systems as an <strong>AI Engineer</strong>. I regularly design scalable microservices as a <strong>Python Developer</strong>, <strong>FastAPI Developer</strong>, <strong>PostgreSQL Engineer</strong>, and <strong>AWS Engineer</strong>. Download my resume for a comprehensive summary of my qualifications as a <strong>Cloud Engineer</strong>.
+              As a dedicated <strong>Backend Engineer</strong> and <strong>Software Engineer</strong>, my primary focus is <strong>SaaS Platform Development</strong>, architecting <strong>Distributed Systems</strong>, and building robust products as an <strong>AI Engineer</strong>. I regularly design scalable microservices as a <strong>Python Developer</strong>, <strong>FastAPI Developer</strong>, <strong>PostgreSQL Engineer</strong>, and <strong>AWS Certified Solutions Architect – Associate</strong>. Download my resume for a comprehensive summary of my qualifications as a <strong>Cloud Engineer</strong>.
             </p>
             
             <div className="flex flex-wrap gap-6 text-sm text-[var(--color-text-secondary)] code-text">
@@ -51,7 +51,7 @@ const Resume = () => {
               Download Resume (PDF)
             </a>
             <span className="text-xs text-[var(--color-text-muted)] mt-3 code-text">
-              Updated: August 2026
+              Updated: October 2026
             </span>
           </div>
         </div>
