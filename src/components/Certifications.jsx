@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, Trophy } from 'lucide-react';
 import SectionTitle from './SectionTitle';
@@ -7,7 +6,7 @@ import { achievements, certifications } from '../data/portfolio';
 const Certifications = () => {
   return (
     <section id="certifications" className="relative scroll-mt-24">
-      <SectionTitle title="Achievements & Certifications" subtitle="Professional milestones, competitive coding success, and credential pathways." />
+      <SectionTitle title="Achievements & Certifications" subtitle="What I have won, solved and passed." />
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mt-8">
         
@@ -18,7 +17,8 @@ const Certifications = () => {
             <span>Achievements</span>
           </h3>
           
-          <div className="space-y-4">
+          <div className="relative space-y-4">
+            <div className="walk on-card beside-heading" data-anchor="walk-prizes" aria-hidden="true" />
             {achievements.map((ach, index) => (
               <motion.div
                 key={index}
@@ -28,7 +28,7 @@ const Certifications = () => {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="skill-card p-5 flex items-start gap-4 hover:border-[var(--color-primary)]/40 transition-colors"
               >
-                <div className="w-10 h-10 rounded-lg bg-[rgba(255,255,255,0.03)] flex items-center justify-center text-[var(--color-primary)] flex-shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[var(--line)] flex items-center justify-center text-[var(--color-primary)] flex-shrink-0">
                   <Trophy size={18} />
                 </div>
                 <div>
@@ -61,7 +61,7 @@ const Certifications = () => {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="skill-card p-5 flex items-start gap-4 hover:border-[var(--color-secondary)]/40 transition-colors"
               >
-                <div className="w-10 h-10 rounded-lg bg-[rgba(255,255,255,0.03)] flex items-center justify-center text-[var(--color-secondary)] flex-shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[var(--line)] flex items-center justify-center text-[var(--color-secondary)] flex-shrink-0">
                   <Award size={18} />
                 </div>
                 <div>

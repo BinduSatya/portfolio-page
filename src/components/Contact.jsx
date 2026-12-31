@@ -1,366 +1,99 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, Send, Terminal, CornerDownLeft, RefreshCw, CheckCircle2 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './BrandIcons';
-import { personalInfo } from '../data/portfolio';
+import { useEffect, useRef, useState } from 'react';
+import { GithubIcon } from './BrandIcons';
+import PixelIcon from './PixelIcon';
 import SectionTitle from './SectionTitle';
+import { personalInfo } from '../data/portfolio';
+import { ui, useUi } from '../lib/store';
 
-const Contact = () => {
-  const [step, setStep] = useState(1); // 1: Name, 2: Email, 3: Message, 4: Processing/Complete
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
+const send = async ({ name, email, message }) => {
+  const key = personalInfo.web3FormsKey;
+  if (!key || key === 'YOUR_ACCESS_KEY_HERE') throw new Error('VITE_WEB3FORMS_KEY is not set in .env');
+  const response = await fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ access_key: key, name, email, message, subject: `Portfolio Contact: Message from ${name}` }),
   });
-  
-  const [status, setStatus] = useState({
-    success: false,
-    error: false,
-    message: ''
-  });
+  const result = await response.json();
+  if (!result.success) throw new Error(result.message || 'The form service refused the message');
+};
 
-  const [currentInput, setCurrentInput] = useState('');
-  const inputRef = useRef(null);
+const Contact = ({ scene3d }) => {
+  const mail = useUi('mail');
+  const [sender, setSender] = useState('');
+  const thanks = useRef(null);
 
-  // Focus prompt on step load
+  // The form is replaced when the letter is posted, so move focus with it.
   useEffect(() => {
-    if (inputRef.current) {
-      inputRef.current.focus();
-    }
-  }, [step]);
+    if (mail === 'sent') thanks.current?.focus({ preventScroll: true });
+  }, [mail]);
 
-  const handleNext = () => {
-    if (!currentInput.trim()) return;
-
-    if (step === 1) {
-      setFormData(prev => ({ ...prev, name: currentInput }));
-      setCurrentInput('');
-      setStep(2);
-    } else if (step === 2) {
-      if (!currentInput.includes('@')) {
-        setStatus({
-          success: false,
-          error: true,
-          message: 'Error: Please enter a valid email address with @ symbol.'
-        });
-        setStep(4);
-        return;
-      }
-      setFormData(prev => ({ ...prev, email: currentInput }));
-      setCurrentInput('');
-      setStep(3);
-    } else if (step === 3) {
-      const finalMsg = currentInput;
-      setFormData(prev => ({ ...prev, message: finalMsg }));
-      setCurrentInput('');
-      setStep(4);
-      submitForm({ ...formData, message: finalMsg });
-    }
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      handleNext();
-    }
-  };
-
-  const submitForm = async (data) => {
-    setStatus({ success: false, error: false, message: 'Establishing transmission protocol...' });
-
-    if (personalInfo.web3FormsKey === "YOUR_ACCESS_KEY_HERE" || !personalInfo.web3FormsKey) {
-      setStatus({
-        success: false,
-        error: true,
-        message: 'Transmission failed: API Key Missing. Add VITE_WEB3FORMS_KEY to your .env file.'
-      });
-      return;
-    }
-
+  const submit = async (event) => {
+    event.preventDefault();
+    if (ui.get().mail === 'sending') return;
+    const letter = Object.fromEntries(new FormData(event.currentTarget));
+    ui.set({ mail: 'sending' });
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          access_key: personalInfo.web3FormsKey,
-          name: data.name,
-          email: data.email,
-          message: data.message,
-          subject: `Portfolio Contact: Message from ${data.name}`
-        })
-      });
-
-      const result = await response.json();
-      if (result.success) {
-        setStatus({
-          success: true,
-          error: false,
-          message: 'Transmission Successful. Incoming coordinates established. Connection terminated.'
-        });
-      } else {
-        console.error("API error:", result);
-        setStatus({
-          success: false,
-          error: true,
-          message: 'Transmission failed. Verify your Web3Forms token or check console log.'
-        });
-      }
-    } catch (err) {
-      console.error("Network error:", err);
-      setStatus({
-        success: false,
-        error: true,
-        message: 'Network exception. Check connectivity and try again.'
-      });
+      await send(letter);
+      setSender(letter.name.trim());
+      ui.set({ mail: 'sent' });
+    } catch (error) {
+      console.error('Contact form:', error);
+      ui.set({ mail: 'error' });
     }
-  };
-
-  const resetForm = () => {
-    setStep(1);
-    setFormData({ name: '', email: '', message: '' });
-    setCurrentInput('');
-    setStatus({ success: false, error: false, message: '' });
   };
 
   return (
     <section id="contact" className="relative scroll-mt-24">
-      <SectionTitle title="Get In Touch" subtitle="Initiate direct server link." />
-      
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 mt-12">
-        
-        {/* Left Side Metadata Info */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-2 space-y-8"
-        >
-          <div className="space-y-6">
-            <a href={`mailto:${personalInfo.email}`} className="flex items-center gap-4 group  ">
-              <div className="w-12 h-12 rounded-lg bg-[rgba(255,255,255,0.05)] flex items-center justify-center text-[var(--color-text-secondary)] group-hover:text-[var(--color-primary)] transition-colors">
-                <Mail size={20} />
-              </div>
-              <div>
-                <p className="code-text text-xs text-[var(--color-text-muted)] uppercase tracking-wider mb-1">Email</p>
-                <p className="font-medium text-[var(--color-text-primary)] group-hover:text-[var(--color-primary)] transition-colors">{personalInfo.email}</p>
-              </div>
-            </a>
-            
-            <a href={personalInfo.github} target="_blank" rel="noreferrer" className="flex items-center gap-4 group  ">
-              <div className="w-12 h-12 rounded-lg bg-[rgba(255,255,255,0.05)] flex items-center justify-center text-[var(--color-text-secondary)] group-hover:text-[var(--color-primary)] transition-colors">
-                <GithubIcon size={20} />
-              </div>
-              <div>
-                <p className="code-text text-xs text-[var(--color-text-muted)] uppercase tracking-wider mb-1">GitHub</p>
-                <p className="font-medium text-[var(--color-text-primary)] group-hover:text-[var(--color-primary)] transition-colors">/BinduSatya</p>
-              </div>
-            </a>
-            
-            <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-4 group  ">
-              <div className="w-12 h-12 rounded-lg bg-[rgba(255,255,255,0.05)] flex items-center justify-center text-[var(--color-text-secondary)] group-hover:text-[var(--color-primary)] transition-colors">
-                <LinkedinIcon size={20} />
-              </div>
-              <div>
-                <p className="code-text text-xs text-[var(--color-text-muted)] uppercase tracking-wider mb-1">LinkedIn</p>
-                <p className="font-medium text-[var(--color-text-primary)] group-hover:text-[var(--color-primary)] transition-colors">/bindu-satya-amarnadh</p>
-              </div>
-            </a>
-          </div>
-        </motion.div>
+      <SectionTitle title="Write to me" subtitle="Drop a letter in the box. It goes straight to my inbox." />
 
-        {/* Right Side Compact Interactive Terminal Console */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="lg:col-span-3 bg-[var(--color-bg-card)] border border-[rgba(255,255,255,0.08)] rounded-xl overflow-hidden shadow-[0_15px_40px_rgba(0,0,0,0.6)] flex flex-col min-h-[300px] h-max relative"
-        >
-          {/* Header Controls */}
-          <div className="bg-[var(--color-bg-primary)] px-5 py-3.5 flex items-center justify-between border-b border-[rgba(255,255,255,0.05)] select-none">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
-              <span className="code-text text-[10px] text-[var(--color-text-muted)] ml-3">
-                transmission-link.sh
-              </span>
-            </div>
-            <Terminal size={12} className="text-[var(--color-primary)]" />
-          </div>
+      <div className={`letter-row ${scene3d ? '' : 'is-flat'}`}>
+        {scene3d && <div className="mailbox-space" data-anchor="mailbox" />}
 
-          {/* Interactive Shell Body */}
-          <div className="p-6 flex-grow flex flex-col gap-4 font-mono text-sm select-text">
-            <div className="text-[var(--color-text-muted)] flex items-center gap-2">
-              <span className="text-[var(--color-accent)]">$</span>
-              <span>contact --initiate</span>
-            </div>
-
-            {/* Step History */}
-            {step >= 2 && (
-              <button 
-                onClick={() => {
-                  setStep(1);
-                  setCurrentInput(formData.name);
-                }}
-                className="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] text-left   block group w-full font-mono text-sm"
-              >
-                &gt; Name: <span className="text-[var(--color-primary)] font-semibold">{formData.name}</span>
-                <span className="text-[10px] text-[var(--color-text-muted)] opacity-0 group-hover:opacity-100 ml-3 transition-opacity">
-                  (click to edit)
-                </span>
+        <div className="letter">
+          <div className="walk on-card" data-anchor="walk-contact" aria-hidden="true" />
+          {mail === 'sent' ? (
+            <div ref={thanks} tabIndex={-1} role="status" className="letter-sent">
+              <h3>Posted. Thank you{sender ? `, ${sender}` : ''}!</h3>
+              <p>Your message is on its way to my inbox.</p>
+              <button type="button" className="toy-button toy-lime" onClick={() => ui.set({ mail: 'idle' })}>
+                Write another
               </button>
-            )}
-
-            {step >= 3 && (
-              <button 
-                onClick={() => {
-                  setStep(2);
-                  setCurrentInput(formData.email);
-                }}
-                className="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] text-left   block group w-full font-mono text-sm mt-1"
-              >
-                &gt; Email: <span className="text-[var(--color-primary)] font-semibold">{formData.email}</span>
-                <span className="text-[10px] text-[var(--color-text-muted)] opacity-0 group-hover:opacity-100 ml-3 transition-opacity">
-                  (click to edit)
-                </span>
+            </div>
+          ) : (
+            <form onSubmit={submit}>
+              <div className="letter-pair">
+                <label>
+                  Your name
+                  <input name="name" type="text" autoComplete="name" required maxLength={100} />
+                </label>
+                <label>
+                  Your email
+                  <input name="email" type="email" autoComplete="email" required maxLength={200} />
+                </label>
+              </div>
+              <label>
+                Message
+                <textarea name="message" rows={5} required maxLength={5000} />
+              </label>
+              {mail === 'error' && (
+                <p role="alert" className="letter-error">
+                  Your message was not sent, but it is still here. Try again, or email{' '}
+                  <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>.
+                </p>
+              )}
+              <button type="submit" className="toy-button toy-lime" disabled={mail === 'sending'}>
+                <PixelIcon name="mail" size={20} />
+                {mail === 'sending' ? 'Posting…' : 'Post letter'}
               </button>
-            )}
+            </form>
+          )}
+        </div>
+      </div>
 
-            {/* Active Prompt Inputs */}
-            <AnimatePresence mode="wait">
-              {step === 1 && (
-                <motion.div
-                  key="step-name"
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 10 }}
-                  className="space-y-2"
-                >
-                  <label className="text-[var(--color-secondary)] text-xs font-semibold block uppercase tracking-wider">
-                    // [Step 1 of 3] What is your name?
-                  </label>
-                  <div className="flex items-center gap-2 border-b border-[var(--color-primary)]/20 pb-1.5">
-                    <span className="text-[var(--color-primary)] font-bold">&gt;</span>
-                    <input
-                      ref={inputRef}
-                      type="text"
-                      value={currentInput}
-                      onChange={(e) => setCurrentInput(e.target.value)}
-                      onKeyDown={handleKeyDown}
-                      placeholder="Enter name..."
-                      className="flex-grow bg-transparent border-none outline-none text-[var(--color-text-primary)] focus:ring-0 placeholder:text-[var(--color-text-muted)]  "
-                    />
-                    <button 
-                      onClick={handleNext} 
-                      className="text-[var(--color-primary)] hover:scale-110 transition-transform   p-1"
-                    >
-                      <CornerDownLeft size={16} />
-                    </button>
-                  </div>
-                </motion.div>
-              )}
-
-              {step === 2 && (
-                <motion.div
-                  key="step-email"
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 10 }}
-                  className="space-y-2"
-                >
-                  <label className="text-[var(--color-secondary)] text-xs font-semibold block uppercase tracking-wider">
-                    // [Step 2 of 3] Enter your email address:
-                  </label>
-                  <div className="flex items-center gap-2 border-b border-[var(--color-primary)]/20 pb-1.5">
-                    <span className="text-[var(--color-primary)] font-bold">&gt;</span>
-                    <input
-                      ref={inputRef}
-                      type="email"
-                      value={currentInput}
-                      onChange={(e) => setCurrentInput(e.target.value)}
-                      onKeyDown={handleKeyDown}
-                      placeholder="name@company.com"
-                      className="flex-grow bg-transparent border-none outline-none text-[var(--color-text-primary)] focus:ring-0 placeholder:text-[var(--color-text-muted)]  "
-                    />
-                    <button 
-                      onClick={handleNext} 
-                      className="text-[var(--color-primary)] hover:scale-110 transition-transform   p-1"
-                    >
-                      <CornerDownLeft size={16} />
-                    </button>
-                  </div>
-                </motion.div>
-              )}
-
-              {step === 3 && (
-                <motion.div
-                  key="step-message"
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 10 }}
-                  className="space-y-2"
-                >
-                  <label className="text-[var(--color-secondary)] text-xs font-semibold block uppercase tracking-wider">
-                    // [Step 3 of 3] Enter your message / proposal:
-                  </label>
-                  <div className="flex items-center gap-2 border-b border-[var(--color-primary)]/20 pb-1.5">
-                    <span className="text-[var(--color-primary)] font-bold">&gt;</span>
-                    <input
-                      ref={inputRef}
-                      type="text"
-                      value={currentInput}
-                      onChange={(e) => setCurrentInput(e.target.value)}
-                      onKeyDown={handleKeyDown}
-                      placeholder="Let's build a new AI data integration..."
-                      className="flex-grow bg-transparent border-none outline-none text-[var(--color-text-primary)] focus:ring-0 placeholder:text-[var(--color-text-muted)]  "
-                    />
-                    <button 
-                      onClick={handleNext} 
-                      className="text-[var(--color-primary)] hover:scale-110 transition-transform   p-1"
-                    >
-                      <CornerDownLeft size={16} />
-                    </button>
-                  </div>
-                </motion.div>
-              )}
-
-              {step === 4 && (
-                <motion.div
-                  key="step-status"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="space-y-4 pt-2"
-                >
-                  <div className={`p-4 rounded-lg border font-mono text-sm ${
-                    status.success 
-                      ? 'bg-[var(--color-success)]/10 border-[var(--color-success)] text-[var(--color-success)]' 
-                      : status.error 
-                      ? 'bg-[var(--color-warning)]/10 border-[var(--color-warning)] text-[var(--color-warning)]'
-                      : 'bg-[rgba(255,255,255,0.01)] border-[rgba(255,255,255,0.05)] text-[var(--color-text-secondary)]'
-                  }`}>
-                    &gt; {status.message}
-                  </div>
-                  
-                  {(status.success || status.error) && (
-                    <button 
-                      onClick={resetForm}
-                      className="btn-secondary px-5 py-2 text-xs code-text   flex items-center gap-2"
-                    >
-                      <RefreshCw size={12} />
-                      <span>Reset connection.sh</span>
-                    </button>
-                  )}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        </motion.div>
-        
+      <div className="contact-links">
+        <a href={`mailto:${personalInfo.email}`}><PixelIcon name="mail" size={22} />{personalInfo.email}</a>
+        <a href={personalInfo.github} target="_blank" rel="noreferrer"><GithubIcon size={20} />GitHub</a>
+        <a href={personalInfo.linkedin} target="_blank" rel="noreferrer"><PixelIcon name="linkedin" size={22} />LinkedIn</a>
       </div>
     </section>
   );
