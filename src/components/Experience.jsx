@@ -1,114 +1,35 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, MapPin, CheckCircle2 } from 'lucide-react';
 import SectionTitle from './SectionTitle';
 import { experienceTimeline } from '../data/portfolio';
 
-const Experience = () => {
-  const years = Object.keys(experienceTimeline).sort((a, b) => b - a); // descending order: 2026, 2025, 2024
-  const [activeYear, setActiveYear] = useState(years[0] || '2025');
-
-  const activeData = experienceTimeline[activeYear];
+const Experience = ({ scene3d }) => {
+  const years = Object.keys(experienceTimeline).sort((a, b) => a - b);
 
   return (
     <section id="experience" className="relative scroll-mt-24">
-      <SectionTitle title="System Engineering Timeline" subtitle="Chronological tracking of roles, scale achievements, and active builds." />
-      
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mt-12">
-        
-        {/* Left Interactive Chronology Selector */}
-        <div className="flex md:flex-col overflow-x-auto md:overflow-x-visible pb-4 md:pb-0 gap-3 border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.05)] md:pr-6 scrollbar-none select-none">
-          {years.map((year) => {
-            const isActive = activeYear === year;
-            return (
-              <button
-                key={year}
-                onClick={() => setActiveYear(year)}
-                className={`py-3 px-5 md:py-4 rounded-xl text-left code-text text-sm transition-all flex items-center justify-between   flex-shrink-0 ${
-                  isActive 
-                    ? 'bg-[var(--color-primary)]/10 text-[var(--color-primary)] border border-[var(--color-primary)]/20 font-bold shadow-[0_0_20px_rgba(0,255,156,0.05)]' 
-                    : 'text-[var(--color-text-secondary)] hover:bg-[rgba(255,255,255,0.02)]'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-[var(--color-primary)] animate-pulse' : 'bg-[var(--color-text-muted)]'}`} />
-                  <span className="text-base">{year}</span>
-                </div>
-                <span className="hidden md:inline text-[10px] text-[var(--color-text-muted)] font-normal uppercase tracking-widest pl-4">
-                  {experienceTimeline[year].company.split(',')[0]}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+      <SectionTitle
+        title="Experience"
+        subtitle={scene3d ? 'Scroll to walk the trail with me, from my internship to today.' : 'From my internship to today.'}
+      />
 
-        {/* Right Active Timeline Details Panel */}
-        <div className="md:col-span-3 min-h-[320px] flex flex-col justify-between">
-          {activeData && (
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeYear}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.3 }}
-                className="space-y-6"
-              >
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-[rgba(255,255,255,0.05)]">
-                  <div>
-                    <h3 className="text-2xl font-heading font-bold text-[var(--color-text-primary)]">
-                      {activeData.role}
-                    </h3>
-                    <p className="code-text text-sm text-[var(--color-primary)] mt-1 flex items-center gap-2">
-                      <span>@ {activeData.company}</span>
-                      <span className="text-[var(--color-text-muted)]">•</span>
-                      <span className="text-[var(--color-text-muted)] flex items-center gap-1">
-                        <MapPin size={12} /> {activeData.location}
-                      </span>
-                    </p>
-                  </div>
-                  <div className="code-text text-xs text-[var(--color-text-muted)] bg-[var(--color-bg-card)] px-3.5 py-1.5 rounded-full border border-[rgba(255,255,255,0.05)] h-max flex items-center gap-1.5 flex-shrink-0">
-                    <Calendar size={12} />
-                    <span>{activeData.duration}</span>
-                  </div>
-                </div>
-
-                <div>
-                  <p className="body-text text-base italic text-[var(--color-text-primary)]">
-                    "{activeData.tagline}"
-                  </p>
-                </div>
-
-                <div className="space-y-3.5">
-                  <h4 className="text-xs uppercase tracking-wider font-bold text-[var(--color-text-muted)] code-text">
-                    // Core Accomplishments & Scale
-                  </h4>
-                  <ul className="space-y-3">
-                    {activeData.highlights.map((highlight, idx) => (
-                      <li key={idx} className="flex items-start text-[var(--color-text-secondary)] text-sm md:text-base leading-relaxed">
-                        <CheckCircle2 size={16} className="text-[var(--color-secondary)] mr-3 mt-1 flex-shrink-0" />
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-4 flex flex-wrap gap-2">
-                  {activeData.tech.map((t, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2.5 py-1 text-xs code-text font-bold text-[var(--color-secondary)] bg-[var(--color-secondary)]/10 rounded-md border border-[var(--color-secondary)]/15"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          )}
-        </div>
-
-      </div>
+      <ol className={`trail ${scene3d ? '' : 'is-flat'}`} data-anchor="trail">
+        {years.map((year, i) => {
+          const job = experienceTimeline[year];
+          return (
+            <li key={year} className="trail-stop">
+              {scene3d && <div className="trail-space" data-anchor={`stop-${i}`} />}
+              <article className="trail-card">
+                <p className="trail-date">{job.duration}</p>
+                <h3>{job.role}</h3>
+                <p className="trail-place">{job.company}, {job.location}</p>
+                <ul>
+                  {job.highlights.map((h) => <li key={h}>{h}</li>)}
+                </ul>
+                <p className="tech-line">{job.tech.join(', ')}</p>
+              </article>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 };

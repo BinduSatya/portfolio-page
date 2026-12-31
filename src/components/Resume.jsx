@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { FileText, Download, Briefcase, Award } from 'lucide-react';
 import SectionTitle from './SectionTitle';
@@ -6,7 +5,8 @@ import SectionTitle from './SectionTitle';
 const Resume = () => {
   return (
     <section id="resume" className="relative scroll-mt-24">
-      <SectionTitle title="Resume" subtitle="Detailed credentials & professional profile." />
+      <SectionTitle title="Resume" subtitle="My experience on one page." />
+      <div className="walk after-title" data-anchor="walk-resume" aria-hidden="true" />
       
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -25,7 +25,7 @@ const Resume = () => {
               Seeking Backend Software Engineering Opportunities
             </h3>
             <p className="body-text text-base leading-relaxed">
-              As a dedicated <strong>Backend Engineer</strong> and <strong>Software Engineer</strong>, my primary focus is <strong>SaaS Platform Development</strong>, architecting <strong>Distributed Systems</strong>, and building robust products as an <strong>AI Engineer</strong>. I regularly design scalable microservices as a <strong>Python Developer</strong>, <strong>FastAPI Developer</strong>, <strong>PostgreSQL Engineer</strong>, and <strong>AWS Certified Solutions Architect – Associate</strong>. Download my resume for a comprehensive summary of my qualifications as a <strong>Cloud Engineer</strong>.
+              I&rsquo;m looking for a <strong>backend software engineering</strong> role. My focus is multi-tenant SaaS on <strong>Python, FastAPI, PostgreSQL and AWS</strong>, with growing work in AI: document search, agents and the pipelines behind them.
             </p>
             
             <div className="flex flex-wrap gap-6 text-sm text-[var(--color-text-secondary)] code-text">
@@ -45,7 +45,7 @@ const Resume = () => {
             <a
               href="/resume.pdf"
               download="Bindu_Satya_Amarnadh_Resume.pdf"
-              className="btn-primary px-8 py-5 flex items-center gap-3 text-base font-semibold shadow-[0_0_30px_rgba(0,255,156,0.2)] hover:shadow-[0_0_40px_rgba(0,255,156,0.4)] transition-all  "
+              className="btn-primary px-8 py-5 flex items-center gap-3 text-base font-semibold transition-all  "
             >
               <Download size={20} />
               Download Resume (PDF)

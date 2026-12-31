@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const personalInfo = {
   name: "Bindu Satya Amarnadh Bellamkonda",
   title: "Software Engineer",
@@ -57,13 +55,6 @@ export const productionSystems = [
 
 export const statsMetrics = [
   {
-    label: "GitHub Contributions",
-    value: "1200",
-    suffix: "+",
-    sub: "Commits & PRs this year",
-    iconKey: "github"
-  },
-  {
     label: "LeetCode Solved",
     value: "700",
     suffix: "+",
@@ -71,10 +62,10 @@ export const statsMetrics = [
     iconKey: "code"
   },
   {
-    label: "Rating",
+    label: "LeetCode Rating",
     value: "1658",
     suffix: "",
-    sub: "Peak rating (Top 17%)",
+    sub: "Peak, top 17%",
     iconKey: "flame"
   },
   {
@@ -85,9 +76,9 @@ export const statsMetrics = [
     iconKey: "award"
   },
   {
-    label: "Industry Experience",
+    label: "Years of Experience",
     value: "1",
-    suffix: "+ Years",
+    suffix: "+",
     sub: "SaaS & AI Backend builds",
     iconKey: "briefcase"
   }
@@ -247,6 +238,7 @@ export const featuredProject = {
 
 export const projects = [
   {
+  id: "unifydata",
   title: "UnifyData - Universal Integration Platform",
   description:
     "A multi-tenant data integration platform that connects heterogeneous business data sources, maps them into a canonical data model, and asynchronously synchronizes unified records with real-time progress tracking.",
@@ -294,6 +286,7 @@ export const projects = [
     "• Scheduled synchronization and post-sync webhooks"
 },
   {
+    id: "hr-assistant",
     title: "Multi-Tenant AI HR Assistant",
     description: "Multi-tenant AI-powered HR assistant built using FastAPI, PostgreSQL, AWS Cognito, Amazon Bedrock, and Kubernetes.",
     image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
@@ -307,6 +300,7 @@ export const projects = [
     results: "• Multi-tenant architecture\n• RBAC authorization\n• RAG document retrieval\n• AWS deployment\n• Real-time document ingestion"
   },
   {
+    id: "daileecode",
     title: "DaileeCode",
     description: "Automated pipeline generating and publishing coding videos from LeetCode problems.",
     image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
@@ -320,6 +314,7 @@ export const projects = [
     results: "Achieved a 100% automated content generation workflow with zero manual intervention required."
   },
   {
+    id: "zerotouch",
     title: "ZeroTouch Reimbursement System",
     description: "An automated reimbursement platform parsing receipt images/PDFs using computer vision and OCR, managing secure storage, and routing approvals.",
     image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
@@ -331,7 +326,8 @@ export const projects = [
     results: "Reduced claim processing times from 15 minutes to under 1 minute."
   },
   {
-    title: "ZeroTouch Reimbursement System",
+    id: "gopuram",
+    title: "Gopuram",
     description: "It is a personalized full-stack social platform that enables users to chat, video call, store and share memories, and interact with friends. ",
     image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     github: "https://github.com/BinduSatya/GOPURAM",

@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import SectionTitle from './SectionTitle';
 import { about } from '../data/portfolio';
@@ -8,22 +7,23 @@ const About = () => {
     <section id="about" className="relative pt-24 scroll-mt-24">
       <SectionTitle title="About" />
       
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-8">
+      <div className="walk after-title" data-anchor="walk-about" aria-hidden="true" />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="body-text flex flex-col justify-between"
+          className="body-text panel flex flex-col justify-between"
         >
           <p>{about.summary}</p>
           
           {/* LeetCode & Academic Badges */}
           <div className="mt-6 flex flex-wrap gap-3">
-            <span className="px-3 py-1.5 bg-[var(--color-bg-card)] border border-[rgba(255,255,255,0.05)] rounded-md text-xs font-semibold code-text text-[var(--color-primary)]">
-              LeetCode Max: 1650 (700+ solved)
+            <span className="px-3 py-1.5 bg-[var(--color-bg-card)] border border-[var(--line)] rounded-md text-xs font-semibold code-text text-[var(--color-primary)]">
+              LeetCode peak: 1658 (700+ solved)
             </span>
-            <span className="px-3 py-1.5 bg-[var(--color-bg-card)] border border-[rgba(255,255,255,0.05)] rounded-md text-xs font-semibold code-text text-[var(--color-secondary)]">
+            <span className="px-3 py-1.5 bg-[var(--color-bg-card)] border border-[var(--line)] rounded-md text-xs font-semibold code-text text-[var(--color-secondary)]">
               NIT Warangal Graduate
             </span>
           </div>
@@ -68,42 +68,39 @@ const About = () => {
               {about.technologiesUsed}
             </span>
             <span className="code-text text-sm text-[var(--color-text-muted)]">
-              Technologies Mastered
+              Technologies used
             </span>
           </a>
         </motion.div>
 
-        {/* Funny-Formal Operator log for Recruiter/Hiring Manager Appeal */}
+        {/* What I know, in four lines */}
+        <div className="col-span-1 md:col-span-2 relative room-above">
+        <div className="walk on-card" data-anchor="walk-bring" aria-hidden="true" />
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="col-span-1 md:col-span-2 project-card p-6 md:p-8 border border-[var(--color-primary)]/30 hover:border-[var(--color-primary)] bg-[var(--color-bg-card)] mt-4"
+          className="project-card p-6 md:p-8 border border-[var(--color-primary)]/30 hover:border-[var(--color-primary)] bg-[var(--color-bg-card)]"
         >
-          <div className="flex items-center justify-between mb-4 border-b border-[rgba(255,255,255,0.05)] pb-3">
-            <span className="code-text text-sm text-[var(--color-primary)] font-bold">// KNOWLEDGE.log</span>
-            <span className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] code-text">
-              <span className="w-2 h-2 rounded-full bg-[var(--color-success)] animate-pulse"></span>
-              LIVE ACCESS GRANTED
-            </span>
-          </div>
-          
-          <div className="space-y-4 code-text text-sm md:text-base leading-relaxed">
+          <h3 className="text-xl font-heading font-bold text-[var(--color-text-primary)] mb-4">What I bring</h3>
+
+          <div className="space-y-4 text-base leading-relaxed">
             <p className="text-[var(--color-text-secondary)]">
-              <span className="text-[var(--color-accent)]">&gt;</span> <span className="font-bold text-[var(--color-text-primary)]">CS Fundamentals:</span> 700+ LeetCode problems solved with a peak rating of 1650+.
+              <span className="font-bold text-[var(--color-text-primary)]">CS Fundamentals:</span> 700+ LeetCode problems solved with a peak rating of 1658.
             </p>
             <p className="text-[var(--color-text-secondary)]">
-              <span className="text-[var(--color-accent)]">&gt;</span> <span className="font-bold text-[var(--color-text-primary)]">Data Engineering:</span> Designed PostgreSQL-backed multi-tenant systems with strict tenant isolation and optimized query performance.
+              <span className="font-bold text-[var(--color-text-primary)]">Data Engineering:</span> Designed PostgreSQL-backed multi-tenant systems with strict tenant isolation and optimized query performance.
             </p>
             <p className="text-[var(--color-text-secondary)]">
-              <span className="text-[var(--color-accent)]">&gt;</span> <span className="font-bold text-[var(--color-text-primary)]">ETL Architecture:</span> Built and optimized enterprise data pipelines handling large-scale structured datasets.
+              <span className="font-bold text-[var(--color-text-primary)]">ETL Architecture:</span> Built and optimized enterprise data pipelines handling large-scale structured datasets.
             </p>
             <p className="text-[var(--color-text-secondary)]">
-              <span className="text-[var(--color-accent)]">&gt;</span> <span className="font-bold text-[var(--color-text-primary)]">Cloud:</span> Experienced with AWS services including RDS, S3, Lambda, DynamoDB, and Kubernetes deployments.
+              <span className="font-bold text-[var(--color-text-primary)]">Cloud:</span> Experienced with AWS services including RDS, S3, Lambda, DynamoDB, and Kubernetes deployments.
             </p>
           </div>
         </motion.div>
+        </div>
       </div>
     </section>
   );
